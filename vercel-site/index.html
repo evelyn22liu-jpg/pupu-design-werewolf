@@ -623,6 +623,7 @@ Promise.resolve().then(()=>start()).catch(e=>{app.innerHTML='<section class="pan
  // Load the rendering engine explicitly and verify registration; module-script
  // "load" alone does not guarantee that a custom element has been defined.
  const modelUrls=[
+  "/vendor/model-viewer.min.js",
   "https://cdn.jsdelivr.net/npm/@google/model-viewer@4.1.0/dist/model-viewer.min.js",
   "https://unpkg.com/@google/model-viewer@4.1.0/dist/model-viewer.min.js",
   "https://esm.sh/@google/model-viewer@4.1.0"
