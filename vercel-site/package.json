@@ -1,0 +1,11 @@
+{
+  "name": "design-werewolf-static",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "build": "mkdir -p vendor && cp node_modules/@google/model-viewer/dist/model-viewer.min.js vendor/model-viewer.min.js"
+  },
+  "dependencies": {
+    "@google/model-viewer": "4.1.0"
+  }
+}
