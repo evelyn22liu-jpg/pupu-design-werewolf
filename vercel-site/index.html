@@ -217,8 +217,8 @@ body.dw-home-theme .btn{background:linear-gradient(110deg,#ead2a3,#c88d54);color
 .solo-gallery-head b{font-family:Georgia,serif;font-size:16px}.solo-gallery-head small{color:#c1b095;font-size:10px;letter-spacing:.08em}
 .solo-gallery-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-top:10px}
 .solo-gallery-card{display:flex;flex-direction:column;align-items:center;gap:6px;padding:7px;border:1px solid #5e5146;border-radius:10px;background:linear-gradient(145deg,#3a3330,#222329);min-width:0}
-.solo-gallery-card .sprite{width:100%;height:120px;border-radius:7px;overflow:hidden}.solo-gallery-card b{color:#f0dfc2;font-size:11px}.solo-gallery-card .dw-role-viewer{pointer-events:auto;touch-action:none;cursor:grab}.solo-gallery-card .dw-role-viewer:active{cursor:grabbing}.solo-gallery-card .dw-role-sprite{touch-action:none;user-select:none;-webkit-user-select:none}.solo-role-video{display:block;width:100%;aspect-ratio:16/9;object-fit:contain;background:#101318;border:1px solid #5e5146;border-radius:7px}
-@media(max-width:700px){body.dw-home-theme main{padding:8px}.solo-gallery-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.solo-gallery-card .sprite{height:130px}.solo-gallery-card b{font-size:10px}}
+.solo-gallery-card .sprite{width:100%;height:clamp(150px,18vw,230px);border-radius:7px;overflow:hidden;background-image:none!important;background-color:#27272b}.solo-gallery-card b{color:#f0dfc2;font-size:11px}.solo-gallery-card .dw-role-viewer{pointer-events:auto;touch-action:none;cursor:grab;opacity:1}.solo-gallery-card .dw-role-viewer:active{cursor:grabbing}.solo-gallery-card .dw-role-sprite{touch-action:none;user-select:none;-webkit-user-select:none}.solo-role-video{display:block;width:100%;aspect-ratio:1/1;object-fit:contain;background:#101318;border:1px solid #5e5146;border-radius:7px}
+@media(max-width:700px){body.dw-home-theme main{padding:8px}.solo-gallery-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.solo-gallery-card .sprite{height:clamp(160px,44vw,230px)}.solo-gallery-card b{font-size:10px}}
 
 .solo-car-board{display:grid;grid-template-columns:1fr;gap:3px;margin:10px 0 13px;padding:10px 14px;border:1px solid #4b545e;border-radius:12px;background-color:#1c232c;background-image:linear-gradient(#2c3945 1px,transparent 1px),linear-gradient(90deg,#2c3945 1px,transparent 1px);background-size:30px 30px}
 .solo-car-board>div{display:flex;align-items:center;justify-content:space-between;gap:8px}.solo-car-board>div small,.solo-car-caption{color:#b5aa99;font-size:10px}.solo-car-board>div b{color:#ecd9b9;font-size:12px}.solo-car-board svg{display:block;width:min(90%,600px);height:auto;margin:auto;filter:drop-shadow(0 9px 7px #080a0f)}.solo-car-caption{text-align:center}
@@ -263,7 +263,7 @@ function sprite(role,extraClass=""){
  if(!file)return fallback;
  const src="https://sbibjaghfsuzylkogafg.supabase.co/storage/v1/object/public/role-models/"+file+"?v=20261223145148";
  const controls=(extraClass.includes("role-reveal")||extraClass.includes("gallery-model"))?' camera-controls disable-zoom ':"";
- return '<span class="sprite dw-role-sprite '+extraClass+'" style="--pos:'+pos+'"><model-viewer class="dw-role-viewer" data-dw-src="'+src+'" alt="'+esc(role)+'" loading="lazy" camera-orbit="0deg 75deg auto" field-of-view="28deg" interaction-prompt="auto" interaction-prompt-threshold="500" shadow-intensity="0.22" exposure="1" environment-image="neutral" '+controls+' auto-rotate rotation-per-second="10deg"></model-viewer></span>';
+ return '<span class="sprite dw-role-sprite '+extraClass+'" style="--pos:'+pos+'"><model-viewer class="dw-role-viewer" src="'+src+'" data-dw-src="'+src+'" alt="'+esc(role)+'" loading="eager" camera-orbit="0deg 75deg auto" field-of-view="28deg" interaction-prompt="auto" interaction-prompt-threshold="500" shadow-intensity="0.22" exposure="1" environment-image="neutral" '+controls+' auto-rotate rotation-per-second="10deg"></model-viewer></span>';
 }
 function phase(p){return({lobby:"玩家集合",role_reveal:"秘密揭露",side_selection:"材料師選陣營",night:"夜間配置",day:"白天討論",vote:"匿名投票",boss:"BOSS 指派",finished:"遊戲結束"})[p]||p}
 async function api(action,extra={}){const {data,error}=await sb.functions.invoke("design-werewolf-game",{body:{action,room_id:roomId,...extra}});if(error){let m=error.message;try{m=(await error.context.json()).error||m}catch{}throw Error(m)}if(data?.error)throw Error(data.error);return data}
@@ -627,7 +627,7 @@ Promise.resolve().then(()=>start()).catch(e=>{app.innerHTML='<section class="pan
   el.addEventListener("load",()=>{el.parentElement?.classList.add("dw-model-loaded");el.parentElement?.classList.remove("dw-model-failed")});
   el.addEventListener("error",()=>{el.parentElement?.classList.add("dw-model-failed");console.error("3D role model failed:",el.getAttribute("data-dw-src"))});
   const src=el.getAttribute("data-dw-src");
-  if(src)el.setAttribute("src",src);
+  if(src && el.getAttribute("src")!==src)el.setAttribute("src",src);
  };
  const scanRoleViewers=()=>{
   if(!customElements.get("model-viewer"))return;
@@ -636,7 +636,7 @@ Promise.resolve().then(()=>start()).catch(e=>{app.innerHTML='<section class="pan
  const roleViewerObserver=new MutationObserver(scanRoleViewers);
  roleViewerObserver.observe(document.body,{childList:true,subtree:true});
  viewerScript.addEventListener("load",()=>customElements.whenDefined("model-viewer").then(scanRoleViewers));
- viewerScript.addEventListener("error",()=>console.error("Unable to load model-viewer library"));
+ viewerScript.addEventListener("error",()=>{console.warn("Primary model-viewer CDN failed, trying alternate");const backup=document.createElement("script");backup.type="module";backup.src="https://unpkg.com/@google/model-viewer@4.1.0/dist/model-viewer.min.js";backup.addEventListener("load",()=>customElements.whenDefined("model-viewer").then(scanRoleViewers));document.head.appendChild(backup)});
  document.head.appendChild(viewerScript);
  })();
 
