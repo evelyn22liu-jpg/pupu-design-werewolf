@@ -1,0 +1,643 @@
+<!doctype html><html lang="zh-Hant"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#dce9e7"><title>設計狼人殺｜多人情境互動版</title>
+<style>
+:root{--ink:#293c39;--muted:#71807a;--line:#d7ded3;--gold:#e8b95d;--coral:#e58e83}
+*{box-sizing:border-box}body{margin:0;background:#e9f0e9;color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Noto Sans TC",sans-serif}main{max-width:1050px;margin:auto;padding:14px 12px 40px}.top{display:flex;justify-content:space-between;align-items:center;margin:4px 2px 13px;gap:8px}.brand{display:flex;gap:10px;align-items:center}.mark{display:grid;place-items:center;width:44px;height:44px;border-radius:14px;background:#f2c2ad;font-size:25px}.brand h1{font-size:20px;margin:0}.brand small{display:block;color:var(--muted);font-size:10px;letter-spacing:.12em}.status{font-size:11px;padding:8px 10px;border-radius:99px;background:#d8eadc;color:#50725b;white-space:nowrap}.panel{padding:17px;border-radius:19px;background:#fffdf7;border:1px solid var(--line);box-shadow:0 8px 24px #42534616;margin:12px 0}h2{font-size:18px;margin:0 0 10px}h3{font-size:14px;color:#6b806f;margin:14px 0 8px}.muted,.hint{font-size:13px;line-height:1.65;color:var(--muted)}input,select,textarea{width:100%;padding:12px;border-radius:11px;border:1px solid #cbd5cb;background:white;color:var(--ink);font:inherit;font-size:16px}.field{display:flex;gap:8px;margin:8px 0}.btn{border:0;border-radius:12px;padding:12px 15px;min-height:44px;background:var(--gold);color:#4c381c;font-weight:800;font-size:14px;cursor:pointer}.btn.alt{background:#dcebe0;color:#345646}.btn.soft{background:#edf0e8;color:#4d5d53}.btn.red{background:var(--coral);color:white}.btn:disabled{opacity:.42}.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}.actions .btn{flex:1}.notice{padding:11px 13px;background:#f8f1df;border:1px solid #ebddbb;border-radius:12px;font-size:13px;line-height:1.6;color:#6b5c40}.list{display:grid;gap:7px}.player{display:flex;justify-content:space-between;align-items:center;background:#f5f6ef;padding:9px 11px;border-radius:11px;font-size:13px;gap:8px}.tag{font-size:11px;padding:4px 8px;border-radius:99px;background:#dcece1;color:#50705a}.tag.off{background:#ecece6;color:#7b8179}
+.world{position:relative;overflow:hidden;min-height:510px;border-radius:25px;border:1px solid #c6d5c8;background:linear-gradient(#d9eef0 0 51%,#c2dbbd 51%);box-shadow:0 12px 28px #42534620;isolation:isolate}.world:before{content:"";position:absolute;inset:0 0 28%;z-index:-1;background:radial-gradient(ellipse at 17% 95%,#aec7a7 0 22%,transparent 23%),radial-gradient(ellipse at 85% 85%,#a9c49e 0 24%,transparent 25%),linear-gradient(#d9eff1,#eaf1e5)}.world:after{content:"";position:absolute;z-index:-1;left:-7%;right:-7%;bottom:-65px;height:205px;background:#b8d2a8;border-radius:50% 50% 0 0}.sun{position:absolute;right:8%;top:7%;width:66px;height:66px;border-radius:50%;background:#f7dd8e;box-shadow:0 0 0 12px #f7dd8e35}.bar{position:relative;z-index:5;display:flex;justify-content:space-between;align-items:flex-start;padding:14px 15px;gap:8px}.bar strong{font-size:14px}.bar small{display:block;font-size:11px;color:#6c8174;margin-top:4px}.phase{font-size:11px;padding:7px 10px;border-radius:99px;background:#fff8e7;border:1px solid #eddfc3;color:#80653b;white-space:nowrap}.ground{position:absolute;left:9%;right:9%;bottom:6%;height:43%;background:#d9c8a8;border:4px solid #c0ae8d;border-radius:48% 48% 18px 18px;transform:perspective(500px) rotateX(5deg)}.van{position:absolute;z-index:3;left:38%;top:33%;width:25%;height:19%;cursor:pointer;filter:drop-shadow(0 5px 2px #0002)}.vanroof{position:absolute;left:17%;right:17%;top:0;height:38%;border:3px solid #a05e55;border-radius:13px 13px 4px 4px;background:#e68f7c}.vanbody{position:absolute;inset:18% 0 0;background:#f8eee1;border:4px solid #87988a;border-radius:22px 22px 12px 12px}.window{position:absolute;top:36%;left:15%;width:29%;height:27%;background:#a8d9df;border:3px solid #899c8d;border-radius:5px}.window.two{left:53%}.wheel{position:absolute;bottom:-11%;left:17%;width:20%;aspect-ratio:1;border-radius:50%;background:#44514c;border:5px solid #f8eee1}.wheel.two{left:auto;right:17%}.table{position:absolute;z-index:2;left:32%;top:48%;width:37%;height:28%;border-radius:18px;background:#b88765;border:4px solid #916849;box-shadow:0 10px 0 #79563f;cursor:pointer;display:grid;place-items:end center;padding-bottom:12px;color:#fff2e3;font-weight:900;font-size:clamp(11px,2vw,16px)}.table:before{content:"";position:absolute;left:18%;right:18%;top:-16%;height:30%;border-radius:11px;background:#d8e3d0;border:3px solid #7b9386}.hot{position:absolute;z-index:5;min-width:63px;min-height:61px;border:0;border-radius:17px;background:#fff9;box-shadow:0 5px 13px #42534620;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;color:#52665a;cursor:pointer}.hot span{font-size:23px}.hot small{font-size:9px;font-weight:900}.partsbox{left:4%;top:16%;bottom:auto}.toolbox{right:4%;bottom:14%}.board{right:7%;top:24%}.camp{left:7%;top:30%}.chars{position:absolute;z-index:6;inset:18% 1% 12%;pointer-events:none}.char{position:absolute;width:clamp(62px,11vw,108px);padding:0;border:0;background:transparent;cursor:pointer;pointer-events:auto;filter:drop-shadow(0 5px 2px #40533b25)}.char:hover{transform:translateY(-3px)}.sprite{display:block;width:100%;aspect-ratio:1;background-image:url('/assets/characters.webp');background-repeat:no-repeat;background-size:700% 100%;background-position:var(--pos,0%) center}
+.char>.sprite{border:3px solid #fff8e9;border-radius:22px;background-color:#f1e7d4;box-shadow:0 5px 12px #3d594022}
+.rolebox .sprite{width:132px;height:132px;flex:none;border:4px solid #fff;border-radius:24px;background-color:#eee2c9;box-shadow:0 6px 16px #5a503522}
+.bubble{display:flex;align-items:flex-start;gap:8px;text-align:left;white-space:normal}
+.bubble-face{width:36px;height:36px;flex:0 0 36px;border:2px solid #f0dfbd;border-radius:50%;overflow:hidden;background:#eee5d2;box-shadow:0 2px 5px #57452a22}
+.bubble-art{width:100%;height:100%;aspect-ratio:1;border-radius:50%;background-size:700% 100%}
+.bubble-mystery{display:grid;place-items:center;font-size:20px;font-weight:900;color:#9b896b}
+.bubble-copy{min-width:0;display:block;overflow-wrap:anywhere}
+@media(max-width:520px){.rolebox .sprite{width:108px;height:108px}.bubble{max-width:min(245px,72vw)}.bubble-face{width:31px;height:31px;flex-basis:31px}}
+.unknown .sprite{background:none!important;border-radius:50%;background-color:#eadfc8!important;border:4px solid #fff;display:grid;place-items:center;color:#a08a68;font-size:33px;font-weight:900}.name{display:block;margin-top:-3px;padding:4px 7px;border-radius:99px;background:#fffdf2;border:1px solid #dbddce;color:#52665a;font-size:10px;font-weight:900;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.c0{left:3%;bottom:0}.c1{left:23%;top:2%}.c2{left:41%;bottom:0}.c3{right:22%;top:0}.c4{right:3%;bottom:0}.c5{left:1%;top:37%}.c6{right:1%;top:36%}.c7{left:61%;bottom:0}.char.speaker{z-index:10}.bubble{position:absolute;bottom:calc(100% + 7px);left:50%;transform:translateX(-50%);width:max-content;max-width:min(220px,64vw);padding:9px 11px;border:2px solid #d8b879;border-radius:15px;background:#fffef8;color:#43564c;font-size:12px;line-height:1.45;box-shadow:0 5px 12px #3344}.bubble b{display:block;font-size:10px;color:#b67d45;margin-bottom:3px}.bubble:after{content:"";position:absolute;bottom:-8px;left:50%;width:12px;height:12px;background:#fffef8;border-right:2px solid #d8b879;border-bottom:2px solid #d8b879;transform:translateX(-50%) rotate(45deg)}.sceneHint{position:absolute;z-index:7;bottom:9px;left:12px;right:12px;display:flex;align-items:center;justify-content:space-between;gap:8px;color:#587064;font-size:11px}.hintpill{border-radius:99px;background:#fffdf0;padding:8px 11px;box-shadow:0 3px 8px #3332;font-weight:800}.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:12px 0}.partcard{min-height:85px;border:2px solid #e4dac1;border-radius:15px;background:#fff8e8;text-align:center;padding:11px 5px;color:#576459;font-weight:900;cursor:pointer}.partcard span{display:block;font-size:24px;margin-bottom:5px}.partcard.sel{border-color:#dca94e;background:#ffefc9}.modal{position:fixed;inset:0;background:#263c3680;display:none;align-items:flex-end;justify-content:center;z-index:50;padding:10px}.modal.show{display:flex}.dialog{width:min(560px,100%);max-height:82vh;overflow:auto;background:#fffdf7;border-radius:23px;padding:18px;box-shadow:0 20px 50px #1c302d55}.dialoghead{display:flex;justify-content:space-between;align-items:center;gap:8px}.dialoghead h2{margin:0}.close{width:38px;height:38px;border:0;border-radius:50%;background:#eef0e9;font-size:20px;cursor:pointer}.rolebox{display:flex;align-items:center;gap:12px;padding:12px;border-radius:16px;background:#f3efe3;margin:12px 0}.rolebox .sprite{width:110px;flex:none}.rolebox h3{font-size:20px;margin:0 0 4px}.rolebox p{font-size:12px;line-height:1.5;margin:0;color:var(--muted)}.speech{display:grid;gap:8px;margin:10px 0}.speech textarea{min-height:68px}.foot{display:flex;gap:8px;margin-top:10px}.foot .btn{flex:1}.toast{position:fixed;z-index:60;left:50%;bottom:18px;transform:translateX(-50%);max-width:calc(100vw - 24px);padding:12px 15px;border-radius:99px;background:#31483d;color:white;font-size:13px;box-shadow:0 6px 18px #2335;display:none;text-align:center}.toast.show{display:block}
+@media(min-width:760px){main{padding-top:21px}.world{min-height:620px}.chars{inset:18% 4% 8%}.char{width:clamp(85px,10vw,130px)}}
+@media(max-width:520px){.world{min-height:535px}.char{width:clamp(58px,18vw,83px)}.van{left:36%;width:29%;top:37%}.table{left:30%;width:40%;top:50%}.hot{min-width:55px;min-height:55px}.partsbox{left:3%;top:16%;bottom:auto}.toolbox{right:2%;bottom:14%}.board{right:4%;top:23%}.camp{left:4%;top:29%}.cards{gap:6px}.partcard{font-size:12px}}
+
+.dw-role-sprite{position:relative;overflow:hidden;background-position:var(--pos,0%) center}
+.dw-role-viewer{position:absolute;inset:0;width:100%;height:100%;opacity:0;background:transparent;--poster-color:transparent;pointer-events:none;}
+.dw-role-sprite.dw-model-loaded{background-image:none!important}
+.dw-role-sprite.dw-model-loaded .dw-role-viewer{opacity:1}
+.rolebox .dw-role-viewer{pointer-events:auto}
+.bubble-face .dw-role-sprite{border:0!important;border-radius:50%!important;box-shadow:none!important;background-color:transparent!important}
+.bubble-face .dw-role-viewer{border-radius:50%;}
+.dw3d-launcher{position:fixed;right:14px;top:calc(env(safe-area-inset-top, 0px) + 76px);bottom:auto;z-index:12000;border:1px solid #c9b98f;border-radius:12px;padding:12px 16px;background:#e3c47e;color:#27372f;font:900 15px/1.2 system-ui,sans-serif;box-shadow:0 6px 18px #263c3a30;cursor:pointer}
+.dw3d-panel{display:none;position:fixed;right:14px;top:calc(env(safe-area-inset-top, 0px) + 126px);bottom:auto;z-index:12001;width:min(360px,calc(100vw - 28px));padding:16px;border:1px solid #d7c69b;border-radius:18px;background:#fffdf5;color:#33453d;box-shadow:0 16px 44px #1d342f40}
+.dw3d-panel.open{display:block}
+.dw3d-panel h3{margin:0 0 8px;font-size:16px}
+.dw3d-panel p{margin:6px 0 12px;font-size:12px;line-height:1.55;color:#69766c}
+.dw3d-panel input{font-size:13px;margin:6px 0 10px}
+.dw3d-panel button{border:0;border-radius:10px;padding:10px 12px;background:#486456;color:#fff;font-weight:800;cursor:pointer}
+.dw3d-panel .dw3d-close{float:right;background:#eee8da;color:#536157;padding:5px 9px}
+.dw3d-status{font-size:12px;line-height:1.5;margin-top:10px;color:#52665a;overflow-wrap:anywhere}
+
+/* Clear game-stage affordances */
+.char.eliminated{filter:grayscale(1);opacity:.48}
+.char.eliminated .sprite,.char.eliminated .bubble-face{filter:grayscale(1)}
+.char.eliminated .name{background:#e7e7e2;color:#777d79;border-color:#c9ccc6}
+.dead-stamp{position:absolute;left:50%;top:42%;transform:translate(-50%,-50%) rotate(-12deg);padding:3px 8px;border:2px solid #929894;border-radius:7px;background:#f4f4efdd;color:#69716c;font-size:11px;font-weight:950;letter-spacing:.08em;white-space:nowrap;pointer-events:none}
+.step-guide{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:12px 0 16px}
+.step{display:flex;align-items:center;justify-content:center;padding:10px 8px;border:1px solid #d8ddd5;border-radius:12px;background:#f1f2ec;color:#929991;font-size:13px;font-weight:800;text-align:center}
+.step.active{border-color:#b9d2c3;background:#dfede4;color:#3f6652}
+.flow-heading{display:flex;align-items:flex-start;justify-content:space-between;gap:12px}
+.flow-heading h2{margin-bottom:5px}
+.flow-count{flex:none;padding:7px 10px;border-radius:99px;background:#f0eddf;color:#6b6046;font-size:12px;font-weight:900}
+.part-choice-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:10px 0 14px}
+.pick-card{min-height:92px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;text-align:center;cursor:pointer}
+.pick-card>span{font-size:26px}
+.pick-card b{font-size:13px}
+.pick-card small{font-size:10px;color:#7a877d}
+.pick-card.sel{outline:3px solid #73a88a;border-color:#5f9478;background:#e4f1e6;box-shadow:0 5px 14px #587c6020}
+.placement-choice{margin-top:8px;padding:12px;border:1px solid #d7dfd5;border-radius:15px;background:#f8f8f0}
+.chosen-part{display:flex;align-items:center;gap:8px;margin-bottom:10px}
+.chosen-part>span{font-size:26px}
+.chosen-part small{margin-left:auto;color:#748176;font-size:11px}
+.placement-buttons{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.placement-buttons .btn{margin:0;white-space:normal;min-height:48px}
+.skill-tip{margin-top:12px;padding:10px 12px;border-radius:11px;background:#f3f0e4;color:#6a644e;font-size:12px;line-height:1.5}
+.success-notice{background:#e2efe4;border-color:#bfd7c1;color:#466c50}
+.vote-progress{height:9px;margin:12px 0 18px;border-radius:99px;background:#eceee7;overflow:hidden}
+.vote-progress>span{display:block;height:100%;border-radius:99px;background:#78a88a;transition:width .25s ease}
+.vote-subtitle{margin:8px 0 10px;font-size:14px;color:#607367}
+.vote-option-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+.vote-option{display:flex;align-items:center;gap:10px;min-width:0;padding:10px;border:1px solid #d9dfd6;border-radius:14px;background:#fffef8;color:#34463d;text-align:left;cursor:pointer;transition:border-color .15s,background .15s,transform .15s}
+.vote-option:active{transform:scale(.985)}
+.vote-option.selected{border:2px solid #6d9c7d;background:#e8f2e8;box-shadow:0 4px 12px #526d5120}
+.vote-avatar{display:grid;place-items:center;width:42px;height:42px;flex:0 0 42px;border-radius:50%;overflow:hidden;background:#eee8d9;color:#897c61;font-size:20px;font-weight:900}
+.vote-avatar .vote-role-art{width:100%;height:100%;border:0!important;border-radius:50%!important;background-color:transparent!important}
+.vote-copy{display:flex;flex-direction:column;min-width:0;gap:3px}
+.vote-copy b{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:13px}
+.vote-copy small{color:#7b867c;font-size:10px;line-height:1.3}
+.vote-check{margin-left:auto;color:#64886e;font-size:18px;font-weight:900}
+.vote-confirm-row{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:16px;padding-top:12px;border-top:1px solid #e6e7dd;font-size:13px}
+.vote-confirm-row .btn{flex:none;margin:0;min-height:46px}
+.char:focus-visible,.vote-option:focus-visible,.pick-card:focus-visible{outline:3px solid #d9aa58;outline-offset:3px}
+@media(max-width:560px){.part-choice-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}.pick-card{min-height:82px;padding:7px 4px}.placement-buttons{grid-template-columns:1fr}.vote-option-list{grid-template-columns:1fr}.vote-option{padding:9px}.vote-confirm-row{align-items:stretch;flex-direction:column}.vote-confirm-row .btn{width:100%}.flow-heading{align-items:center}}
+
+.solo-entry{border:1px solid #c8ded0;background:linear-gradient(135deg,#fafff8,#edf5ed)}
+.solo-entry-head{display:flex;align-items:center;gap:12px;margin-bottom:12px}
+.solo-entry-head h2{margin:0 0 5px}
+.solo-entry-icon{display:grid;place-items:center;width:48px;height:48px;flex:none;border-radius:15px;background:#dcebe0;font-size:26px}
+.solo-shell{max-width:1050px;margin:0 auto}
+.solo-top{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 17px;margin:5px 0 12px;border-radius:16px;background:#314b40;color:#fff}
+.solo-top strong,.solo-top small{display:block}.solo-top small{margin-top:4px;color:#d4e4d8;font-size:11px}
+.solo-phase,.solo-round{padding:7px 10px;border-radius:99px;background:#e4efe5;color:#42624d;font-size:12px;font-weight:900;white-space:nowrap}
+.solo-world{padding:18px;margin-bottom:12px;border:1px solid #d7dfd4;border-radius:20px;background:#f8f8ef;box-shadow:0 8px 24px #344a3510}
+.solo-world-head,.solo-panel-head{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.solo-world-head h2,.solo-panel-head h2{margin:0 0 5px;font-size:19px}
+.solo-world-head p,.solo-panel-head p{margin:0;font-size:12px;line-height:1.5}
+.solo-alive-count{padding:8px 10px;border-radius:99px;background:#e4ede3;color:#4d6b54;font-size:12px;font-weight:900;white-space:nowrap}
+.solo-roster{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:17px 0 12px}
+.solo-player{position:relative;display:flex;flex-direction:column;align-items:center;gap:4px;min-width:0;padding:9px 5px 8px;border:1px solid #dce1d7;border-radius:13px;background:#fffef7;text-align:center}
+.solo-player-face{display:grid;place-items:center;width:clamp(42px,6vw,68px);height:clamp(42px,6vw,68px);overflow:hidden;border-radius:17px;background:#eee8d8}
+.solo-player-face .solo-avatar{width:100%;height:100%}
+.solo-unknown{display:grid;place-items:center;width:100%;height:100%;border-radius:16px;background:#e9e3d4;color:#897d65;font-size:25px;font-weight:900}
+.solo-player b{max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:11px}
+.solo-player small{font-size:9px;color:#768174}
+.solo-player em{font-size:10px;font-style:normal;color:#526b58}
+.solo-player.is-dead{filter:grayscale(1);opacity:.45}
+.solo-player.is-dead .solo-player-face{filter:grayscale(1)}
+.solo-dead-stamp{position:absolute;top:32px;padding:2px 5px;border:1px solid #8a918d;border-radius:5px;background:#fffff0d9;color:#66706a;font-size:9px;font-weight:900;transform:rotate(-10deg)}
+.solo-world-foot{display:flex;justify-content:space-between;gap:10px;padding-top:10px;border-top:1px solid #e6e8dd;color:#768174;font-size:11px}
+.solo-panel{padding:18px}
+.solo-panel-head{margin-bottom:14px}
+.solo-panel-head h2{font-size:20px}
+.solo-role-reveal{display:flex;align-items:center;gap:16px;padding:15px;margin:12px 0 18px;border:1px solid #d9e0d5;border-radius:16px;background:#f8f8ef}
+.solo-role-reveal>.sprite{width:112px;height:112px;flex:none;border-radius:18px;overflow:hidden}
+.solo-role-reveal h3{margin:8px 0;font-size:20px}
+.solo-role-reveal p{margin:0;font-size:13px;line-height:1.6;color:#69776d}
+.solo-role-chip{display:inline-block;padding:5px 9px;border-radius:99px;background:#e1eee2;color:#4d6b54;font-size:11px;font-weight:900}
+.solo-card-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:12px 0 16px}
+.solo-part-card,.solo-select-card{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;min-height:82px;padding:10px;border:1px solid #d9dfd5;border-radius:14px;background:#fffef8}
+.solo-part-card span,.solo-select-card span{font-size:27px}
+.solo-part-card b,.solo-select-card b{font-size:13px}
+.solo-select-card{cursor:pointer;color:#35493c;font:inherit}
+.solo-select-card small{font-size:10px;color:#7b877a}
+.solo-select-card.selected{outline:3px solid #70a383;background:#e4f0e4;border-color:#70a383}
+.solo-primary{width:100%;margin-top:8px;min-height:48px}
+.solo-steps{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:12px 0 18px}
+.solo-steps span{padding:9px;border-radius:11px;background:#f0f1eb;color:#858c82;font-size:11px;font-weight:900;text-align:center}
+.solo-steps .done,.solo-steps .active{background:#e0eee2;color:#456d52}
+.solo-subtitle{margin:12px 0 8px;font-size:14px;color:#5e7163}
+.solo-chosen-part{display:flex;align-items:center;gap:9px;margin:10px 0;padding:10px 12px;border-radius:12px;background:#f1f1e8}
+.solo-chosen-part span{font-size:25px}.solo-chosen-part small{margin-left:auto;color:#778174;font-size:11px}
+.solo-place-actions{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+.solo-place-actions .btn{margin:0;min-height:48px}
+.solo-skill{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:12px 0;padding:12px;border:1px solid #d7dfd5;border-radius:13px;background:#f7f7ef}
+.solo-skill>div:first-child{display:flex;flex-direction:column;gap:4px}
+.solo-skill small{font-size:11px;color:#798478;line-height:1.4}
+.solo-skill .btn{flex:none;margin:0}
+.solo-inspect{display:block}.solo-inspect-list{display:flex;flex-wrap:wrap;gap:7px;margin:9px 0}
+.solo-inspect-list .btn{margin:0}
+.solo-placement-board{margin:12px 0 16px;padding:12px;border-radius:15px;background:#f4f5ed}
+.solo-placement-board h3{margin:0 0 10px;font-size:14px}
+.solo-placement-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.solo-placement{display:flex;align-items:center;gap:7px;min-width:0;padding:8px;border:1px solid #e0e4d9;border-radius:11px;background:#fffdf7}
+.solo-placement>span:first-child{font-size:23px}.solo-placement div{display:flex;flex-direction:column;min-width:0}
+.solo-placement b{font-size:11px}.solo-placement small{font-size:9px;color:#7c877d}
+.solo-placement-num{margin-left:auto;color:#9ca59b;font-size:10px}
+.solo-ai-talk{display:grid;gap:8px;margin:12px 0}
+.solo-message{display:flex;align-items:flex-start;gap:10px;padding:10px 12px;border-radius:13px;background:#f2f4ed}
+.solo-message-avatar{display:grid;place-items:center;width:36px;height:36px;flex:none;overflow:hidden;border-radius:50%;background:#e8e2d5}
+.solo-message-avatar .sprite{width:100%;height:100%}
+.solo-message-avatar .solo-unknown{font-size:17px}
+.solo-message b{font-size:12px}.solo-message p{margin:3px 0 0;font-size:12px;line-height:1.55;color:#59685d}
+.solo-speech-form{display:grid;gap:9px;margin-top:15px}
+.solo-speech-form textarea{width:100%;resize:vertical}
+.solo-vote-progress{height:8px;margin:12px 0 18px;border-radius:99px;background:#e9ece4}
+.solo-vote-progress span{display:block;height:100%;border-radius:99px;background:#78a989}
+.solo-vote-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px}
+.solo-vote-card{position:relative;display:flex;flex-direction:column;align-items:center;gap:5px;min-width:0;padding:12px 8px;border:1px solid #d9dfd5;border-radius:14px;background:#fffef8;color:#3b5042;cursor:pointer}
+.solo-vote-card.selected{border:2px solid #669b79;background:#e7f1e6;box-shadow:0 4px 12px #466a4b20}
+.solo-vote-face{display:grid;place-items:center;width:50px;height:50px;overflow:hidden;border-radius:50%;background:#eee8d9}
+.solo-vote-face .sprite{width:100%;height:100%}
+.solo-vote-card b{font-size:12px}
+.solo-vote-card small{font-size:10px;color:#7e897d}
+.solo-vote-card em{font-style:normal;color:#60876b;font-weight:900}
+.solo-vote-confirm{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:16px;padding-top:12px;border-top:1px solid #e5e8df;font-size:13px}
+.solo-vote-confirm .btn{flex:none;margin:0;min-height:46px}
+.solo-round-summary{padding:10px 14px;margin:12px 0;border-radius:12px;background:#f3f3eb}
+.solo-round-summary p{margin:6px 0;font-size:12px;color:#657365}
+.solo-result{padding:22px;margin:12px 0 18px;border-radius:17px;text-align:center}
+.solo-result>span{font-size:38px}.solo-result h2{margin:5px 0;font-size:23px}.solo-result p{margin:0;font-size:12px}
+.good-result{background:#e5f1e5;color:#456d4e}.wolf-result{background:#f3e6df;color:#875449}
+.solo-final-roles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:12px 0}
+.solo-final-role{display:flex;align-items:center;gap:10px;padding:8px;border:1px solid #e0e4d9;border-radius:12px;background:#fffdf7}
+.solo-final-role.is-dead{filter:grayscale(1);opacity:.5}
+.solo-final-role>.sprite{width:46px;height:46px;flex:none;border-radius:12px;overflow:hidden}
+.solo-final-role div{display:flex;flex-direction:column;gap:4px;min-width:0}
+.solo-final-role b{font-size:12px}.solo-final-role small{font-size:10px;color:#738071;line-height:1.4}
+.solo-footer{display:flex;justify-content:flex-end;gap:9px}.solo-footer .btn{margin:0}
+.solo-player:focus-visible,.solo-vote-card:focus-visible,.solo-select-card:focus-visible{outline:3px solid #d9aa58;outline-offset:2px}
+@media(max-width:640px){.solo-world{padding:12px}.solo-roster{grid-template-columns:repeat(4,minmax(0,1fr))}.solo-player-face{width:54px;height:54px}.solo-placement-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.solo-vote-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.solo-role-reveal{align-items:flex-start;gap:11px}.solo-role-reveal>.sprite{width:90px;height:90px}.solo-place-actions{grid-template-columns:1fr}.solo-vote-confirm{align-items:stretch;flex-direction:column}.solo-vote-confirm .btn{width:100%}.solo-skill{align-items:flex-start;flex-direction:column}.solo-skill .btn{width:100%}}
+@media(max-width:380px){.solo-roster{grid-template-columns:repeat(3,minmax(0,1fr))}.solo-card-grid{gap:6px}.solo-part-card,.solo-select-card{padding:7px 4px}}
+
+body.dw-solo-theme{background:#211f22;color:#f1e4cd}
+body.dw-solo-theme main{max-width:1400px;padding:12px 18px 30px}
+body.dw-solo-theme .top,body.dw-solo-theme #status{display:none}
+.solo-shell{color:#f1e4cd}.solo-top{background:#28262a;border:1px solid #62564b;color:#f0dfc1}
+.solo-phase{background:#4a3b2d;color:#efd6a8}
+.solo-world,.solo-panel,.solo-footer{background:#28272c!important;border:1px solid #60564c!important;color:#f1e4cd;box-shadow:0 6px 18px #08090a28}
+.solo-world-head h2,.solo-panel h2,.solo-panel h3{color:#f0dfc1}
+.solo-world-head p,.solo-panel .muted,.solo-world-foot{color:#bcb2a5!important}
+.solo-player{background:#222329;border-color:#555157;color:#eee0c6}
+.solo-player b,.solo-player em{color:#f0dfc1}.solo-player small{color:#b2aa9d}
+.solo-player.is-dead{filter:grayscale(1);opacity:.42}
+.solo-unknown{background:#36404a;color:#e1d1af}
+.solo-tabs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr)) minmax(85px,.5fr);gap:8px;margin:0 0 12px}
+.solo-tabs span,.solo-tabs b{display:flex;align-items:center;justify-content:center;gap:7px;min-height:42px;padding:7px;border:1px solid #504b4d;border-radius:9px;background:#28272c;color:#bfb5a7;font-size:12px;font-weight:800}
+.solo-tabs span.active{border-color:#c8a66c;background:#59432f;color:#f3dbad}.solo-tabs span.done{border-color:#617b69;background:#2d3b34;color:#b9d4bf}
+.solo-tabs b{border-color:#6b5a43;color:#ecd5a9}
+.solo-car-options{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px;margin:12px 0}
+.solo-car-option{display:flex;flex-direction:column;align-items:center;gap:5px;padding:8px;border:1px solid #54555a;border-radius:10px;background:#20252c;color:#ecdfc8}
+.solo-car-option svg{width:100%;height:auto}.solo-car-option small{color:#b4a999;font-size:10px}
+.solo-car-option.chosen{border-color:#caa66b;background:#44392e;box-shadow:0 0 0 2px #caa66b30}
+.solo-car-option b{font-size:12px}.solo-primary{background:linear-gradient(110deg,#ead2a3,#c88d54)!important;color:#30251d!important}
+.solo-part-card,.solo-select-card,.solo-vote-card,.solo-final-role,.solo-message{background:#20252c!important;border-color:#4b5158!important;color:#eddfc7!important}
+.solo-select-card.selected,.solo-vote-card.selected{background:#493d30!important;border-color:#cba46a!important}
+.solo-speech-form textarea{background:#19191e!important;border-color:#5b5249!important;color:#f2e8d7!important}
+.solo-result{border:1px solid #6b5949}.solo-footer{border-top:1px solid #514b4b}
+@media(max-width:640px){body.dw-solo-theme main{padding:8px}.solo-tabs{grid-template-columns:repeat(4,minmax(0,1fr));gap:4px}.solo-tabs b{grid-column:1/-1}.solo-tabs span{font-size:10px;padding:5px}.solo-car-options{gap:5px}.solo-car-option{padding:5px 3px}.solo-car-option b{font-size:10px}}
+
+body.dw-home-theme{background:#211f22;color:#f1e4cd}
+body.dw-home-theme main{max-width:1400px;padding:14px 20px 30px}
+body.dw-home-theme .top{display:flex;margin-bottom:16px;padding-bottom:12px;border-bottom:1px solid #4a4542}
+body.dw-home-theme .brand h1{color:#f0dfc1}body.dw-home-theme .brand small{color:#b8aa94}
+body.dw-home-theme .mark{background:#594b3d}body.dw-home-theme .status{display:none}
+body.dw-home-theme .panel{background:#28262a;border-color:#62564b;color:#f1e4cd;box-shadow:0 8px 22px #08080935}
+body.dw-home-theme h2,body.dw-home-theme h3{color:#f0dfc1}body.dw-home-theme .muted{color:#c2b8a7}
+body.dw-home-theme input{background:#171619;border-color:#5c524a;color:#f1e8d8}body.dw-home-theme input::placeholder{color:#897f73}
+body.dw-home-theme .btn{background:linear-gradient(110deg,#ead2a3,#c88d54);color:#30251d}
+.solo-entry{border:1px solid #b99762!important;background:linear-gradient(145deg,#343038,#29262a)!important}
+.solo-entry-head h2{color:#f0dfc1}.solo-entry-icon{background:#59452f;color:#f3d7a1}.solo-entry .muted{color:#c8bda9}
+.solo-role-gallery{margin:18px 0 8px;padding:14px;border:1px solid #62564b;border-radius:15px;background:#28262a}
+.solo-gallery-head{display:flex;align-items:center;justify-content:space-between;gap:8px;color:#e7d6b7}
+.solo-gallery-head b{font-family:Georgia,serif;font-size:16px}.solo-gallery-head small{color:#c1b095;font-size:10px;letter-spacing:.08em}
+.solo-gallery-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-top:10px}
+.solo-gallery-card{display:flex;flex-direction:column;align-items:center;gap:6px;padding:7px;border:1px solid #5e5146;border-radius:10px;background:linear-gradient(145deg,#3a3330,#222329);min-width:0}
+.solo-gallery-card .sprite{width:100%;height:120px;border-radius:7px;overflow:hidden}.solo-gallery-card b{color:#f0dfc2;font-size:11px}.solo-gallery-card .dw-role-viewer{pointer-events:auto;touch-action:pan-y}.solo-role-video{display:block;width:100%;aspect-ratio:16/9;object-fit:contain;background:#101318;border:1px solid #5e5146;border-radius:7px}
+@media(max-width:700px){body.dw-home-theme main{padding:8px}.solo-gallery-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.solo-gallery-card .sprite{height:130px}.solo-gallery-card b{font-size:10px}}
+
+.solo-car-board{display:grid;grid-template-columns:1fr;gap:3px;margin:10px 0 13px;padding:10px 14px;border:1px solid #4b545e;border-radius:12px;background-color:#1c232c;background-image:linear-gradient(#2c3945 1px,transparent 1px),linear-gradient(90deg,#2c3945 1px,transparent 1px);background-size:30px 30px}
+.solo-car-board>div{display:flex;align-items:center;justify-content:space-between;gap:8px}.solo-car-board>div small,.solo-car-caption{color:#b5aa99;font-size:10px}.solo-car-board>div b{color:#ecd9b9;font-size:12px}.solo-car-board svg{display:block;width:min(90%,600px);height:auto;margin:auto;filter:drop-shadow(0 9px 7px #080a0f)}.solo-car-caption{text-align:center}
+
+/* Installed parts are shown as visible decals directly on each camper van. */
+.van{isolation:isolate}
+.van-part-layer{position:absolute;z-index:5;left:8%;right:7%;top:22%;bottom:18%;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));align-content:center;justify-items:center;gap:3px;pointer-events:none}
+.van-part-chip,.solo-car-part-chip{display:flex;align-items:center;justify-content:center;gap:3px;min-width:0;max-width:100%;padding:3px 5px;border:1px solid #d4c092;border-radius:6px;background:rgba(20,31,40,.92);color:#f4e5c5;box-shadow:0 2px 5px #080c1280;font-size:clamp(8px,1vw,10px);line-height:1.15;white-space:nowrap;overflow:hidden}
+.van-part-chip i,.solo-car-part-chip i{font-style:normal;flex:none;font-size:1.2em}
+.van-part-chip b,.solo-car-part-chip b{font-size:inherit;font-weight:850;overflow:hidden;text-overflow:ellipsis}
+.solo-car-visual{position:relative;width:min(90%,600px);margin:0 auto}
+.solo-car-board>.solo-car-visual{display:block;align-items:initial;justify-content:initial;gap:0}
+.solo-car-visual svg{display:block;width:100%;height:auto;margin:0;filter:drop-shadow(0 9px 7px #080a0f)}
+.solo-car-part-layer{position:absolute;z-index:5;left:10%;right:9%;top:47%;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));align-content:center;justify-items:center;gap:3px;pointer-events:none}
+.solo-car-part-chip{width:100%;padding:4px 3px;font-size:clamp(7px,1vw,10px)}
+@media(max-width:560px){.solo-car-part-layer{left:8%;right:7%;top:46%;gap:2px}.solo-car-part-chip{padding:3px 1px;gap:2px;font-size:7px}.van-part-layer{left:5%;right:5%;gap:2px}.van-part-chip{padding:2px;font-size:7px}}
+
+.solo-car-visual{overflow:visible!important}
+.solo-car-part-layer{position:relative!important;z-index:6!important;left:auto!important;right:auto!important;top:auto!important;bottom:auto!important;display:flex!important;flex-wrap:wrap!important;justify-content:center!important;align-items:center!important;gap:8px!important;padding:10px 4px 4px!important;width:100%!important;pointer-events:none!important}
+.solo-car-part-chip{display:inline-flex!important;align-items:center!important;gap:5px!important;width:auto!important;min-width:72px!important;max-width:46%!important;padding:7px 10px!important;border:1px solid #91b9a4!important;border-radius:10px!important;background:linear-gradient(135deg,#263e39,#344d46)!important;color:#fff9e9!important;font-size:12px!important;line-height:1.25!important;box-shadow:0 3px 9px #090e0b77!important;opacity:1!important;visibility:visible!important}
+.solo-car-part-chip i{font-size:17px!important}
+.solo-car-part-chip b{font-size:11px!important;white-space:nowrap!important}
+@media(max-width:560px){.solo-car-part-chip{min-width:64px!important;padding:5px 7px!important;font-size:10px!important;max-width:48%!important}}
+</style></head><body><main>
+<header class="top"><div class="brand"><div class="mark">🚐</div><div><h1>設計狼人殺</h1><small>DESIGN WEREWOLF · 多人情境互動版</small></div></div><div class="status" id="status">● 連線中</div></header>
+<div id="app"><section class="panel"><h2>正在連線…</h2></section></div></main>
+<div class="modal" id="modal"><section class="dialog" id="dialog"></section></div><div class="toast" id="toast"></div>
+<script type="module">
+import {createClient} from "https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.57.0/+esm";
+const sb=createClient("https://sbibjaghfsuzylkogafg.supabase.co","sb_publishable_FPOcFYlpc94lHP_R3W0jsQ_amxVRypr",{auth:{persistSession:true,autoRefreshToken:true}});
+const $=id=>document.getElementById(id),app=$("app"),modal=$("modal"),dialog=$("dialog"),roles={"雷包":0,"設計師":1,"業主":2,"主管":3,"BOSS":4,"工程師":5,"材料師":6},roleModelFiles={"工程師":"engineer.glb","材料師":"materialist.glb","BOSS":"boss.glb","主管":"supervisor.glb","業主":"owner.glb","設計師":"designer.glb","雷包":"troublemaker.glb"};
+const info={"雷包":"狼人陣營。夜間可加入不合理配置，白天隱藏身分。","設計師":"好人陣營。合作完成合理露營車設計。","業主":"主持人，管理流程，不參與陣營競爭。","主管":"好人陣營。每晚可查驗一名玩家的陣營。","BOSS":"好人陣營。白天被投票淘汰時，可指定一人陪葬。","工程師":"好人陣營。每晚可修復一項不合理配置。","材料師":"自由陣營。可自行選擇加入好人或狼人陣營。"};
+const icons={"車輪":"🛞","車窗":"🪟","車門把":"🚪","雨刷":"🌧️","風扇":"🌀","紗窗":"🕸️","後照鏡":"🪞","油漆桶":"🪣","車棚":"⛺","車頂行李架":"🧳","車底盤":"🚐"};
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+let roomId=localStorage.getItem("dw_room_id")||"",code=localStorage.getItem("dw_room_code")||new URLSearchParams(location.search).get("room")||"",game=null,channel=null,timer=null,busy=false,picked="",target="",toastTimer,chatDraft="",soloState=null;
+function notify(s){const t=$("toast");t.textContent=s;t.classList.add("show");clearTimeout(toastTimer);toastTimer=setTimeout(()=>t.classList.remove("show"),3500)}
+function status(msg,error=false){$("status").textContent=error?"● 連線異常":"● 即時連線中";$("status").style.background=error?"#f4dddd":"#d8eadc";$("status").style.color=error?"#95534e":"#50725b";if(msg)notify(msg)}
+function show(title,body,foot=""){dialog.innerHTML='<div class="dialoghead"><h2>'+title+'</h2><button class="close" data-close>×</button></div>'+body+(foot?'<div class="foot">'+foot+'</div>':'');modal.classList.add("show")}
+function close(){modal.classList.remove("show")}
+function sprite(role,extraClass=""){
+ const i=roles[role],pos=(i===undefined?0:i*100/6)+"%",fallback='<span class="sprite '+extraClass+'" style="--pos:'+pos+'%"></span>',file=roleModelFiles[role];
+ if(!file)return fallback;
+ const src="https://sbibjaghfsuzylkogafg.supabase.co/storage/v1/object/public/role-models/"+file+"?v=20261223145148";
+ const controls=(extraClass.includes("role-reveal")||extraClass.includes("gallery-model"))?' camera-controls ':"";
+ return '<span class="sprite dw-role-sprite '+extraClass+'" style="--pos:'+pos+'"><model-viewer class="dw-role-viewer" data-dw-src="'+src+'" alt="'+esc(role)+'" loading="lazy" camera-orbit="0deg 75deg auto" field-of-view="28deg" interaction-prompt="none" shadow-intensity="0.22" exposure="1" environment-image="neutral" '+controls+' auto-rotate rotation-per-second="10deg"></model-viewer></span>';
+}
+function phase(p){return({lobby:"玩家集合",role_reveal:"秘密揭露",side_selection:"材料師選陣營",night:"夜間配置",day:"白天討論",vote:"匿名投票",boss:"BOSS 指派",finished:"遊戲結束"})[p]||p}
+async function api(action,extra={}){const {data,error}=await sb.functions.invoke("design-werewolf-game",{body:{action,room_id:roomId,...extra}});if(error){let m=error.message;try{m=(await error.context.json()).error||m}catch{}throw Error(m)}if(data?.error)throw Error(data.error);return data}
+function invite(){const u=new URL(location.href);u.search="";u.searchParams.set("room",code);return u.toString()}
+function setRoom(id,c){roomId=id;code=c||code;localStorage.setItem("dw_room_id",id);localStorage.setItem("dw_room_code",code);const u=new URL(location.href);u.search="";u.searchParams.set("room",code);history.replaceState({},"",u.toString());if(channel)sb.removeChannel(channel);channel=sb.channel("dwroom-"+id).on("postgres_changes",{event:"*",schema:"public",table:"dw_rooms",filter:"id=eq."+id},()=>refresh(true)).on("postgres_changes",{event:"*",schema:"public",table:"dw_room_players",filter:"room_id=eq."+id},()=>refresh(true)).on("postgres_changes",{event:"*",schema:"public",table:"dw_public_placements",filter:"room_id=eq."+id},()=>refresh(true)).on("postgres_changes",{event:"INSERT",schema:"public",table:"dw_room_messages",filter:"room_id=eq."+id},()=>refresh(true)).subscribe(s=>{if(s==="SUBSCRIBED")status()});if(timer)clearInterval(timer);timer=setInterval(()=>refresh(true),3000)}
+function chatDraftKey(){return game&&roomId?"dw-chat-draft:"+roomId+":"+game.me.user_id+":"+game.room.round_no:null}
+function loadChatDraft(){const key=chatDraftKey();chatDraft=key?(localStorage.getItem(key)||""):""}
+function saveChatDraft(value){chatDraft=value;const key=chatDraftKey();if(key){if(value)localStorage.setItem(key,value);else localStorage.removeItem(key)}}
+async function refresh(silent=false){if(!roomId)return;try{game=await api("state");loadChatDraft();status();render()}catch(e){if(!silent)status(e.message,true)}}
+async function act(a,extra={}){if(busy)return;busy=true;close();const submittedDraftKey=a==="send_speech"?chatDraftKey():null;try{const d=await api(a,extra);if(d.room)game=d;else await refresh(true);if(a==="send_speech"&&submittedDraftKey){localStorage.removeItem(submittedDraftKey);chatDraft=""}if(a==="place")picked="";if(a==="vote"||a==="boss_kill")target="";render();status()}catch(e){status(e.message,true);if(a==="send_speech"){notify("訊息尚未送出，草稿已保留，請檢查後重試。")}}finally{busy=false}}
+function myRole(p){if(p.is_host)return "業主";if(game.room.phase==="finished")return game.revealedRoles?.find(x=>x.user_id===p.user_id)?.role||null;if(p.user_id===game.me.user_id)return game.mySecret?.role||null;return null}
+function lastMsg(p){return [...(game.messages||[])].reverse().find(m=>m.user_id===p.user_id)}
+function chars(){
+ const cls=["c0","c1","c2","c3","c4","c5","c6","c7"];
+ return [...game.players].sort((a,b)=>a.seat-b.seat).map((p,i)=>{
+  const r=myRole(p),speaker=p.user_id===game.room.current_speaker_user_id,m=lastMsg(p),dead=!p.is_alive;
+  const face=r?sprite(r,"bubble-art"):'<span class="bubble-mystery">?</span>';
+  const bubble=m?'<span class="bubble"><span class="bubble-face">'+face+'</span><span class="bubble-copy"><b>'+esc(p.display_name)+(speaker?" 正在發言":" 已發言")+'</b>'+esc(m.content)+'</span></span>':(speaker?'<span class="bubble"><span class="bubble-face">'+face+'</span><span class="bubble-copy"><b>'+esc(p.display_name)+' 輪到你發言</b></span></span>':"");
+  return '<button class="char '+(r?"":"unknown")+' '+cls[i%8]+' '+(speaker?"speaker":"")+' '+(dead?"eliminated":"")+'" data-player="'+p.user_id+'">'+bubble+(r?sprite(r):'<span class="sprite">?</span>')+(dead?'<span class="dead-stamp">已淘汰</span>':'')+'<span class="name">'+esc(p.display_name)+(dead?" · 淘汰":"")+'</span></button>'
+ }).join("")
+}
+function renderLobby(){app.innerHTML='<section class="panel"><div class="dialoghead"><h2>房間 '+esc(game.room.code)+'</h2><span class="phase">等待玩家</span></div><p class="muted">分享房號或連結，最多 8 人（包含業主）。</p><div class="notice">'+esc(invite())+'</div><div class="actions"><button class="btn alt" data-action="copy">複製邀請連結</button><button class="btn soft" data-action="leave">離開房間</button></div><h3>玩家 '+game.players.length+'/8 · 準備 '+game.players.filter(p=>p.is_ready).length+'</h3><div class="list">'+game.players.map(p=>'<div class="player">'+esc(p.display_name)+(p.is_host?" 👑":"")+'<span class="tag '+(p.is_ready?"":"off")+'">'+(p.is_ready?"已準備":"等待中")+'</span></div>').join("")+'</div>'+(game.me.is_host?'<div class="actions"><button class="btn" data-action="start" '+(game.players.length>=3&&game.players.every(p=>p.is_ready)?"":"disabled")+'>開始遊戲</button></div>':'<div class="actions"><button class="btn" data-action="ready" '+(game.me.is_ready?"disabled":"")+'>我準備好了</button></div>')+'</section>'}
+function liveCarPartChips(list){
+ const rows=Array.isArray(list)?list.slice(0,8):[];
+ return rows.map(x=>'<span class="van-part-chip"><i>'+(icons[x.card]||'⚙️')+'</i><b>'+esc(x.card)+'</b></span>').join("");
+}
+function scene(){
+ const r=game.room,m=game.me,s=game.mySecret,ph=r.phase,speaker=game.players.find(p=>p.user_id===r.current_speaker_user_id),alive=game.players.filter(p=>!p.is_host&&p.is_alive);
+ let page='<section class="world"><div class="sun"></div><div class="bar"><div><strong>露營車設計工作室</strong><small>第 '+r.round_no+' 局 · '+alive.length+' 位存活</small></div><span class="phase">'+phase(ph)+'</span></div><div class="ground"></div><div class="van" data-scene="van"><div class="vanroof"></div><div class="vanbody"></div><div class="window"></div><div class="window two"></div><div class="wheel"></div><div class="wheel two"></div><div class=\"van-part-layer\">'+liveCarPartChips((game.placements||[]).filter(x=>x.round_no===r.round_no))+'</div></div><div class="table" data-scene="van">露營車設計台</div><button class="hot partsbox" data-scene="parts"><span>🧰</span><small>零件箱</small></button><button class="hot toolbox" data-scene="tools"><span>🛠️</span><small>工具台</small></button><button class="hot board" data-scene="board"><span>📋</span><small>任務板</small></button><button class="hot camp" data-scene="camp"><span>⛺</span><small>露營區</small></button><div class="chars">'+chars()+'</div><div class="sceneHint"><span>'+(picked?'已選擇「'+esc(picked)+'」· 點擊中央露營車放置':'點選角色或場景物件互動')+'</span><span class="hintpill" data-action="copy">邀請玩家 +</span></div></section>';
+ let p="";
+ if(ph==="role_reveal"){if(m.is_host)p='<section class="panel"><h2>業主主持中</h2><p class="muted">等待所有玩家秘密確認角色。</p>'+game.players.filter(x=>!x.is_host).map(x=>'<div class="player">'+esc(x.display_name)+'<span class="tag '+(x.has_seen_role?"":"off")+'">'+(x.has_seen_role?"已確認":"尚未確認")+'</span></div>').join("")+'</section>';else if(s)p='<section class="panel"><h2>你的角色揭露</h2><div class="rolebox">'+sprite(s.role,"role-reveal")+'<div><h3>'+esc(s.role)+'</h3><p>'+esc(info[s.role])+'</p></div></div><h3>你的三張零件卡</h3><div class="cards">'+s.cards.map(x=>'<div class="partcard"><span>'+icons[x]+'</span>'+esc(x)+'</div>').join("")+'</div><button class="btn" data-action="confirm" '+(m.has_seen_role?"disabled":"")+'>'+(m.has_seen_role?"已確認":"確認角色")+'</button></section>'}
+ if(ph==="side_selection")p=s?.role==="材料師"&&!s.faction?'<section class="panel"><h2>材料師選擇陣營</h2><div class="rolebox">'+sprite("材料師","role-reveal")+'<div><h3>材料師</h3><p>選擇陣營，能力不變。</p></div></div><div class="actions"><button class="btn alt" data-action="side-good">加入好人</button><button class="btn red" data-action="side-wolf">加入狼人</button></div></section>':'<section class="panel"><h2>等待材料師選擇陣營</h2></section>';
+ if(ph==="night"){
+  if(m.is_host)p='<section class="panel"><h2>夜間行動</h2><div class="step-guide"><span class="step active">1 等待玩家放置零件</span><span class="step">2 全員結束行動</span></div><p class="muted">等待所有存活玩家完成配置後，系統會自動進入白天。</p></section>';
+  else if(!m.is_alive)p='<section class="panel"><h2>旁觀模式</h2><p class="muted">你已淘汰，可以觀看公開設計結果。</p></section>';
+  else {
+   const partButtons=(s?.cards||[]).map(x=>'<button type="button" class="partcard pick-card '+(picked===x?"sel":"")+'" data-pick="'+esc(x)+'"><span>'+icons[x]+'</span><b>'+esc(x)+'</b><small>'+(picked===x?"已選擇":"點擊選取")+'</small></button>').join("");
+   const placementActions=picked?'<div class="placement-choice"><div class="chosen-part"><span>'+icons[picked]+'</span><b>'+esc(picked)+'</b><small>已選擇的零件</small></div><div class="placement-buttons"><button class="btn" data-action="place-good">✓ 放入合理配置</button>'+(s?.faction==="wolf"?'<button class="btn red" data-action="place-bad">⚠ 放入不合理配置</button>':'')+'</div></div>':'<p class="hint">先選一張零件卡，接著選擇放置方式。</p>';
+   p='<section class="panel night-flow"><div class="flow-heading"><div><h2>夜間零件配置</h2><p class="muted">使用一張手牌完成本晚配置。選擇零件後，直接決定放置方式。</p></div><span class="flow-count">本晚 1 次</span></div><div class="step-guide"><span class="step active">1 選擇零件</span><span class="step '+(picked?"active":"")+'">2 確認放置</span></div>'+(m.night_submitted?'<div class="notice success-notice">✓ 本晚零件已成功放置，等待其他玩家完成。</div><button class="btn" data-action="night-done" '+(m.night_done?"disabled":"")+'>'+(m.night_done?"已完成本晚行動":"完成本晚行動")+'</button>':'<div class="part-choice-grid">'+partButtons+'</div>'+placementActions)+(s?.role==="主管"&&!s.ability_used?'<div class="skill-tip">🔎 主管技能：點選場景中的存活玩家，可查驗其陣營。</div>':'')+(s?.role==="工程師"&&!s.ability_used?'<div class="skill-tip">🛠 工程師技能：開啟工具台，可修復一項不合理配置。</div>':'')+(s?.last_check?'<div class="notice">查驗結果：'+esc(s.last_check.target_name)+' 是'+(s.last_check.is_wolf?"狼人":"非狼人")+'陣營。</div>':'')+'</section>';
+  }
+ }
+ if(ph==="day"){
+ const rows=game.placements.filter(x=>x.round_no===r.round_no);
+ const speakers=game.players.filter(x=>!x.is_host&&x.is_alive).sort((a,b)=>a.seat-b.seat);
+ const roundMessages=(game.messages||[]).filter(x=>x.round_no===r.round_no);
+ const spoken=new Set(roundMessages.map(x=>x.user_id));
+ const allSpoken=speakers.length>0&&speakers.every(x=>spoken.has(x.user_id));
+ const current=game.players.find(x=>x.user_id===r.current_speaker_user_id);
+ const currentDone=roundMessages.some(x=>x.user_id===r.current_speaker_user_id);
+ const myTurn=speakers.findIndex(x=>x.user_id===m.user_id);
+ const isMyTurn=r.discussion_active&&r.current_speaker_user_id===m.user_id&&!m.is_host&&m.is_alive;
+ const history=(game.messages||[]).map(x=>'<div class="msg"><small>第 '+x.round_no+' 局</small><br><b>'+esc(x.display_name)+'</b>'+esc(x.content)+'</div>').join("");
+ p='<section class="panel"><h2>白天討論 · 依序輪流發言</h2><p class="muted">存活玩家依照房間座位順序，每人輪流發言一次。送出的文字會保留在聊天紀錄中，不會自動消失。</p><div class="cards">'+rows.map(x=>'<div class="partcard"><span>'+icons[x.card]+'</span>'+esc(x.card)+'</div>').join("")+'</div>'+
+ (r.discussion_active?
+   '<div class="notice">目前輪到：<b>'+esc(current?.display_name||"玩家")+'</b>（第 '+(speakers.findIndex(x=>x.user_id===r.current_speaker_user_id)+1)+' 位／共 '+speakers.length+' 位）</div>'+
+   (isMyTurn?(currentDone?'<p class="notice">你已完成本輪發言。你的文字已保留，請等待業主切換下一位。</p>':'<form id="speechForm" class="speech"><textarea name="content" maxlength="120" placeholder="輪到你了，輸入你的發言…" required>'+esc(chatDraft)+'</textarea><button class="btn">送出我的發言</button></form>'):
+     (!m.is_host?'<p class="hint">'+(myTurn>=0?'你的發言順位：第 '+(myTurn+1)+' 位。':'目前你不在存活發言名單中。')+' 請等待輪到你。</p>':'<p class="hint">等待目前發言者送出文字後，再切換下一位。</p>'))+
+   (m.is_host?'<div class="actions"><button class="btn alt" data-action="next" '+(currentDone?'':'disabled')+'>下一位玩家發言</button></div>':''):
+   (allSpoken?'<div class="notice">本輪所有存活玩家都已完成發言，聊天紀錄已保留。</div>':
+     (m.is_host?'<div class="notice">準備依照玩家順序開始發言。</div><div class="actions"><button class="btn alt" data-action="discuss">開始依序發言</button></div>':'<div class="notice">等待業主開始依序發言。</div>')))+
+ '<h3>聊天紀錄（保留本場所有局數）</h3><div class="messages">'+(history||'<p class="hint">目前還沒有發言。</p>')+'</div>'+
+ (m.is_host&&allSpoken?'<div class="actions"><button class="btn" data-action="begin-vote">所有人發言完成，進入投票</button></div>':'')+'</section>'
+}
+if(ph==="vote"){
+ const voteChoices=game.players.filter(x=>!x.is_host&&x.is_alive&&x.user_id!==m.user_id).sort((a,b)=>a.seat-b.seat);
+ const pickedPlayer=voteChoices.find(x=>x.user_id===target);
+ const voteOptions=voteChoices.map(x=>'<button type="button" class="vote-option '+(target===x.user_id?"selected":"")+'" data-player="'+x.user_id+'"><span class="vote-avatar">'+(myRole(x)?sprite(myRole(x),"vote-role-art"):'<span>?</span>')+'</span><span class="vote-copy"><b>'+esc(x.display_name)+'</b><small>'+(target===x.user_id?"已選為投票對象":"點擊選擇此玩家")+'</small></span><span class="vote-check">'+(target===x.user_id?"✓":"＋")+'</span></button>').join("");
+ p='<section class="panel vote-flow"><div class="flow-heading"><div><h2>匿名投票</h2><p class="muted">選出你認為是雷包的玩家。每人只能投一票，投票對象不會公開。</p></div><span class="flow-count">'+game.voteCount+' / '+game.votesRequired+' 票</span></div><div class="vote-progress"><span style="width:'+Math.min(100,game.votesRequired?game.voteCount/game.votesRequired*100:0)+'%"></span></div>'+(m.is_host?'<div class="notice">業主不參與投票，請等待玩家完成投票。</div>':!m.is_alive?'<div class="notice">你已淘汰，現在以旁觀者身分觀看投票。</div>':game.hasVoted?'<div class="notice success-notice">✓ 你已完成匿名投票，等待其他玩家。</div>':voteChoices.length?'<h3 class="vote-subtitle">選擇一位投票對象</h3><div class="vote-option-list">'+voteOptions+'</div><div class="vote-confirm-row">'+(pickedPlayer?'<span>你選擇：<b>'+esc(pickedPlayer.display_name)+'</b></span>':'<span class="muted">尚未選擇對象</span>')+'<button class="btn red" data-action="vote" '+(target?"":"disabled")+'>確認匿名投票</button></div>':'<p class="muted">目前沒有可投票的對象。</p>')+'</section>';
+}
+ if(ph==="boss"){const boss=s?.role==="BOSS"&&!m.is_alive;p='<section class="panel"><h2>BOSS 最後指派</h2>'+(boss?'<p class="muted">點擊存活角色，再確認陪葬。</p><button class="btn red" data-action="boss-kill" '+(target?"":"disabled")+'>'+(target?"確認指定陪葬":"先選擇玩家")+'</button>':'<p class="muted">等待 BOSS 指定陪葬玩家。</p>')+'</section>'}
+ if(ph==="finished")p='<section class="panel"><h2>遊戲結束</h2><div class="notice">'+esc(r.result||"遊戲結束")+'</div><div class="cards">'+game.players.map(x=>{const role=x.is_host?"業主":game.revealedRoles?.find(y=>y.user_id===x.user_id)?.role;return '<div class="partcard">'+(role?sprite(role):"")+'<b>'+esc(x.display_name)+'</b><small>'+esc(role||"")+'</small></div>'}).join("")+'</div></section>';
+ return page+p+'<section class="panel"><div class="actions"><button class="btn alt" data-action="copy">複製邀請連結</button><button class="btn soft" data-action="refresh">同步狀態</button><button class="btn soft" data-action="leave">離開房間</button></div></section>'}
+function render(){if(soloState){renderSolo();return}if(!game){home();return}if(game.room.status==="lobby"){renderLobby();return}app.innerHTML=scene()}
+function home(){document.body.classList.remove("dw-solo-theme");document.body.classList.add("dw-home-theme");const n=localStorage.getItem("dw_display_name")||"";app.innerHTML='<section class="panel"><h2>加入設計工作室</h2><form id="create"><label class="muted">業主名稱</label><div class="field"><input name="name" maxlength="16" value="'+esc(n)+'" placeholder="輸入名稱" required><button class="btn">建立房間</button></div></form><div style="height:1px;background:#e3e5dd;margin:13px 0"></div><form id="join"><label class="muted">玩家名稱</label><input name="name" maxlength="16" value="'+esc(n)+'" placeholder="輸入名稱" required><label class="muted">房間代碼</label><div class="field"><input name="code" maxlength="6" value="'+esc(new URLSearchParams(location.search).get("room")||"")+'" placeholder="6 碼房號" required><button class="btn alt">加入房間</button></div></form></section>';app.insertAdjacentHTML("beforeend",'<section class="panel" style="border:2px solid #c9a96d;background:linear-gradient(135deg,#2d292b,#242226)"><div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap"><div><h2 style="margin:0 0 6px;color:#f2d8a7">上傳角色模型</h2><p class="muted" style="margin:0">更新所有玩家共用的 3D 角色。可上傳完整 ZIP，也可只選 supervisor.glb 補上主管。</p></div><span style="font-size:24px">🎭</span></div><div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:14px"><input id="dwRoleInlineFiles" type="file" accept=".zip,.glb,model/gltf-binary" multiple style="flex:1;min-width:220px;padding:10px;border:1px solid #766b59;border-radius:10px;background:#191719;color:#f5ead4"><button type="button" class="btn" id="dwRoleInlineUpload">上傳並套用</button></div><p id="dwRoleInlineStatus" class="muted" style="margin:10px 0 0">角色對應：1 工程師、2 材料師、3 BOSS、4 主管、6 業主、8 設計師、9 雷包。</p></section>');
+const roleInlineInput=app.querySelector("#dwRoleInlineFiles"),roleInlineButton=app.querySelector("#dwRoleInlineUpload"),roleInlineStatus=app.querySelector("#dwRoleInlineStatus");
+roleInlineButton.addEventListener("click",async()=>{
+ const picked=[...roleInlineInput.files];
+ if(!picked.length){roleInlineStatus.textContent="請先選取主管 GLB 或角色模型 ZIP。";return}
+ roleInlineButton.disabled=true;roleInlineButton.textContent="上傳中…";
+ try{
+  const expected=Object.values(roleModelFiles),found=new Map();
+  for(const f of picked){
+   if(f.name.toLowerCase().endsWith(".zip")){
+    const mod=await import("https://cdn.jsdelivr.net/npm/jszip@3.10.1/+esm"),JSZip=mod.default||mod,zip=await JSZip.loadAsync(f);
+    for(const filename of expected){const path=Object.keys(zip.files).find(k=>!zip.files[k].dir&&k.split("/").pop().toLowerCase()===filename.toLowerCase());if(path)found.set(filename,await zip.files[path].async("blob"))}
+   }else if(f.name.toLowerCase().endsWith(".glb")){const name=f.name.split("/").pop().toLowerCase();if(expected.includes(name))found.set(name,f)}
+  }
+  const selected=expected.filter(x=>found.has(x));
+  if(!selected.length)throw new Error("沒有找到支援的角色 GLB，請使用 supervisor.glb 或正確的 ZIP。");
+  for(let i=0;i<selected.length;i++){
+   const name=selected[i];roleInlineStatus.textContent="正在上傳 "+(i+1)+"/"+selected.length+"："+name;
+   const {error}=await sb.storage.from("role-models").upload(name,found.get(name),{upsert:true,contentType:"model/gltf-binary",cacheControl:"3600"});
+   if(error)throw error;
+  }
+  roleInlineStatus.textContent="完成！已更新 "+selected.length+" 個角色模型，其他角色保持不變。";
+  roleInlineButton.textContent="已完成";
+  setTimeout(()=>location.reload(),1200);
+ }catch(err){roleInlineStatus.textContent="上傳失敗："+(err?.message||String(err));roleInlineButton.disabled=false;roleInlineButton.textContent="重新上傳"}
+});app.insertAdjacentHTML("beforeend",'<section class="panel solo-entry"><div class="solo-entry-head"><span class="solo-entry-icon">🎮</span><div><h2>單人練習模式</h2><p class="muted">1 位真人玩家＋6 位 AI 玩家，由 AI 業主主持。你的角色會隨機分配，玩家不會被分配為業主。</p></div></div><form id="soloCreate"><label class="muted">你的玩家名稱</label><div class="field"><input name="name" maxlength="16" value="'+esc(n)+'" placeholder="輸入玩家名稱" required><button type="submit" class="btn" data-solo-start>開始單人遊戲</button></div></form></section>');
+const roleVideoFiles={"業主":"owner.mp4","雷包":"troublemaker.mp4","設計師":"designer.mp4","主管":"supervisor.mp4","工程師":"engineer.mp4","BOSS":"boss.mp4","材料師":"materialist.mp4"};
+app.insertAdjacentHTML("beforeend",'<section class="solo-role-gallery"><div class="solo-gallery-head"><b>7 個職業</b><small>拖曳旋轉 3D 模型 · 點選影片播放</small></div><div class="solo-gallery-grid">'+["業主","雷包","設計師","主管","工程師","BOSS","材料師"].map(r=>'<div class="solo-gallery-card">'+sprite(r,'gallery-model')+'<b>'+esc(r)+'</b><video class="solo-role-video" controls playsinline muted loop preload="metadata" aria-label="'+esc(r)+'角色介紹影片"><source src="/role-videos/'+roleVideoFiles[r]+'" type="video/mp4">您的瀏覽器不支援影片播放。</video></div>').join("")+'</div></section>');
+const soloForm=app.querySelector("#soloCreate");
+if(soloForm)soloForm.addEventListener("submit",ev=>{
+ ev.preventDefault();
+ const name=(soloForm.querySelector('[name="name"]')?.value||"").trim().slice(0,16);
+ if(!name){notify("請輸入玩家名稱");return}
+ try{soloStartGame(name)}
+ catch(err){console.error("solo start failed",err);app.insertAdjacentHTML("afterbegin",'<div class="notice">單人模式啟動失敗：'+esc(err?.message||String(err))+'</div>')}
+});
+}function openParts(){if(game.room.phase!=="night"||game.me.is_host||!game.me.is_alive)return show("零件箱",'<p class="notice">零件箱只在夜間配置階段開放。</p>');if(game.me.night_submitted)return show("零件箱",'<p class="notice">本晚已完成配置。</p>');show("選擇你的零件卡",'<p class="muted">點選卡片後視窗會自動關閉，接著直接點擊中央露營車放置。</p><div class="cards">'+game.mySecret.cards.map(x=>'<button class="partcard '+(picked===x?"sel":"")+'" data-pick="'+esc(x)+'"><span>'+icons[x]+'</span>'+esc(x)+'</button>').join("")+'</div>')}
+function placeVan(){if(game.room.phase!=="night"||game.me.is_host||!game.me.is_alive)return show("露營車設計台",'<p class="notice">目前不是你的夜間配置階段。</p>');if(game.me.night_submitted)return show("露營車設計台",'<p class="notice">你已完成配置。</p>');if(!picked){openParts();return}const wolf=game.mySecret?.faction==="wolf";show("放置「"+esc(picked)+"」",'<p class="notice">已選擇：<b>'+esc(picked)+'</b>。請選擇配置方式。</p><div class="actions"><button class="btn alt" data-action="place-good">合理配置</button>'+(wolf?'<button class="btn red" data-action="place-bad">不合理配置</button>':'')+'</div>')}
+function tools(){const s=game.mySecret;if(game.room.phase==="night"&&s?.role==="工程師"&&!s.ability_used){show("工程師工具台",'<div class="rolebox">'+sprite("工程師")+'<div><h3>修復一項配置</h3><p>每晚一次，修復一項不合理配置。</p></div></div>','<button class="btn" data-action="repair">使用修復技能</button>');return}if(game.room.phase==="night"&&s?.role==="主管"&&!s.ability_used){show("主管查驗",'<div class="rolebox">'+sprite("主管")+'<div><h3>秘密查驗</h3><p>選擇一名存活玩家，查驗其陣營。</p></div></div><div class="list">'+game.players.filter(x=>!x.is_host&&x.is_alive&&x.user_id!==game.me.user_id).map(x=>'<button class="player" data-inspect="'+x.user_id+'">'+esc(x.display_name)+'<span class="tag">查驗</span></button>').join("")+'</div>');return}show("工具台",'<p class="notice">工程師可修復配置；主管可查驗玩家陣營。</p>')}
+async function start(){const s=await sb.auth.getSession();if(s.error)throw s.error;if(!s.data.session){const a=await sb.auth.signInAnonymously();if(a.error)throw a.error}if(new URLSearchParams(location.search).get("solo")==="1"){try{soloState=JSON.parse(localStorage.getItem("dw_solo_state")||"null")}catch{soloState=null}if(soloState)renderSolo();else home()}else if(roomId){setRoom(roomId,code);await refresh(true)}else home()}
+document.addEventListener("submit",async e=>{e.preventDefault();const f=e.target;if(f.id==="soloSpeechForm"){soloAction("send-speech",f);return}if(f.id==="create"||f.id==="join"){const name=f.querySelector('[name="name"]').value.trim();localStorage.setItem("dw_display_name",name);try{const a=f.id==="create"?"create_room":"join_room",extra={display_name:name};if(f.id==="join")extra.code=f.querySelector('[name="code"]').value.trim().toUpperCase();const d=await api(a,extra);setRoom(d.room_id,d.code);await refresh(true)}catch(x){status(x.message,true)}}if(f.id==="speechForm"){const content=f.querySelector("textarea").value;saveChatDraft(content);if(!content.trim()){notify("請先輸入發言內容");return}await act("send_speech",{content:content.trim()})}});
+
+document.addEventListener("input",e=>{if(e.target.matches('#speechForm textarea[name="content"]'))saveChatDraft(e.target.value)});
+
+/* Event delegation is attached to document so controls inside the modal are clickable too. */
+document.addEventListener("click",async e=>{
+ const pick=e.target.closest("[data-pick]");if(pick){picked=pick.getAttribute("data-pick");close();render();notify("已選擇「"+picked+"」，現在點擊中央露營車放置");return}
+ const inspect=e.target.closest("[data-inspect]");if(inspect){await act("inspect",{target_user_id:inspect.getAttribute("data-inspect")});return}
+ const player=e.target.closest("[data-player]");if(player){const x=game.players.find(p=>p.user_id===player.getAttribute("data-player"));if(!x)return;if(game.room.phase==="vote"&&!x.is_host&&x.is_alive&&x.user_id!==game.me.user_id&&!game.me.is_host&&!game.hasVoted){target=x.user_id;render();notify("已選擇 "+x.display_name+"，請確認投票");return}if(game.room.phase==="boss"&&game.mySecret?.role==="BOSS"&&!game.me.is_alive&&x.is_alive&&!x.is_host){target=x.user_id;render();notify("已選擇 "+x.display_name+" 作為陪葬對象");return}if(game.room.phase==="night"&&game.mySecret?.role==="主管"&&!game.mySecret.ability_used&&game.me.is_alive&&x.is_alive&&!x.is_host&&x.user_id!==game.me.user_id){show("查驗 "+esc(x.display_name),'<p class="notice">確認查驗這位玩家是否屬於狼人陣營？</p>','<button class="btn" data-inspect="'+x.user_id+'">確認查驗</button>');return}const r=myRole(x);show("玩家資訊",'<div class="rolebox">'+(r?sprite(r):'<span class="sprite" style="background:none;background-color:#eadfc8;border-radius:50%"></span>')+'<div><h3>'+esc(x.display_name)+'</h3><p>'+(r?esc(r):"角色尚未公開")+'<br>'+(x.is_alive?"仍在遊戲中":"已淘汰")+'</p></div></div>');return}
+ const sceneNode=e.target.closest("[data-scene]");if(sceneNode){const s=sceneNode.getAttribute("data-scene");if(s==="parts")openParts();else if(s==="van")placeVan();else if(s==="tools")tools();else if(s==="board")show("設計任務板",'<p class="notice">目標：完成合理露營車設計，並找出暗中加入不合理零件的雷包。</p><p class="muted">第 '+game.room.round_no+' 局／'+phase(game.room.phase)+'</p>');else show("露營區",'<p class="notice">點選角色查看公開資訊；輪到誰發言，對話泡泡就會出現在角色頭上。</p>');return}
+ const b=e.target.closest("[data-action]");if(!b)return;const a=b.getAttribute("data-action");
+ if(a==="copy"){try{await navigator.clipboard.writeText(invite());notify("邀請連結已複製")}catch{show("邀請連結",'<p class="notice">'+esc(invite())+'</p>')}return}
+ if(a==="leave"){if(channel)sb.removeChannel(channel);if(timer)clearInterval(timer);roomId="";code="";game=null;localStorage.removeItem("dw_room_id");localStorage.removeItem("dw_room_code");history.replaceState({},"",location.pathname);close();home();return}
+ if(a==="refresh"){await refresh();return}if(a==="ready"){await act("ready",{ready:true});return}if(a==="start"){await act("start_game");return}if(a==="confirm"){await act("confirm_role");return}if(a==="side-good"){await act("choose_side",{faction:"good"});return}if(a==="side-wolf"){await act("choose_side",{faction:"wolf"});return}
+ if(a==="place-good"||a==="place-bad"){if(!picked){notify("請先選擇一張零件卡");return}const card=picked;await act("place",{card,bad:a==="place-bad"});if(game?.me?.night_submitted)picked="";return}
+ if(a==="repair"){await act("repair");return}if(a==="night-done"){await act("night_done");return}if(a==="discuss"){await act("start_discussion");return}if(a==="next"){await act("next_speaker");return}if(a==="begin-vote"){await act("begin_vote");return}if(a==="vote"){if(target)await act("vote",{target_user_id:target});return}if(a==="boss-kill"){if(target)await act("boss_kill",{target_user_id:target});return}
+});
+modal.addEventListener("click",e=>{if(e.target===modal||e.target.closest("[data-close]"))close()});
+const SOLO_ROLES=["設計師","設計師","BOSS","工程師","主管","材料師","雷包","雷包"];
+const SOLO_AI_NAMES=["AI 小藍","AI 阿木","AI 米米","AI 工程","AI 阿策","AI 小安"];
+const SOLO_PARTS=Object.keys(icons);
+const soloShuffle=a=>{const x=[...a];for(let i=x.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[x[i],x[j]]=[x[j],x[i]]}return x};
+/* Local single-player mode: one human + six AI contestants; AI owner hosts outside the player roster. */
+const soloHuman=()=>soloState?.players?.find(x=>x.id==="human");
+const soloAlive=()=>soloState.players.filter(x=>x.alive);
+const soloFactionName=f=>f==="wolf"?"狼人陣營":"好人陣營";
+function soloPersist(){try{localStorage.setItem("dw_solo_state",JSON.stringify(soloState))}catch(e){console.warn("solo save",e)}}
+function soloFaction(role){if(role==="雷包")return "wolf";if(role==="材料師")return Math.random()<.5?"wolf":"good";return "good"}
+function soloStartGame(name){
+ const pickedRoles=soloShuffle(SOLO_ROLES).slice(0,7);
+ if(!pickedRoles.includes("設計師"))pickedRoles[0]="設計師";
+ if(!pickedRoles.includes("雷包"))pickedRoles[pickedRoles.length-1]="雷包";
+ const names=soloShuffle(SOLO_AI_NAMES);
+ const specs=[{id:"human",name,role:pickedRoles[0],isAI:false},...names.map((n,i)=>({id:"ai"+(i+1),name:n,role:pickedRoles[i+1],isAI:true}))];
+ soloState={mode:"solo",round:1,phase:"car_select",carType:["越野車","轎車","房車"][Math.floor(Math.random()*3)],ownerName:"AI 業主",players:specs.map(x=>({...x,faction:soloFaction(x.role),alive:true,cards:soloShuffle(SOLO_PARTS).slice(0,3),abilityUsed:false})),placements:[],messages:[],selectedCard:"",myPlaced:false,humanSpoke:false,humanVote:"",votes:[],notice:"角色已隨機分配，請查看你的身分。",roundLog:[],inspectResult:null,result:"",winner:"",bossTarget:"",tieCount:0};
+ game=null;picked="";target="";roomId="";code="";
+ localStorage.removeItem("dw_room_id");localStorage.removeItem("dw_room_code");localStorage.setItem("dw_display_name",name);
+ history.replaceState({},"",location.pathname+"?solo=1");soloPersist();renderSolo();
+}
+function soloPlayer(id){return soloState.players.find(x=>x.id===id)}
+function soloAvatar(p,reveal=false){
+ if(reveal||p.id==="human"||soloState.phase==="finished")return sprite(p.role,"solo-avatar");
+ return '<span class="solo-unknown">?</span>';
+}
+function soloPlayerCards(){
+ return soloState.players.map(p=>{
+  const dead=!p.alive,showRole=p.id==="human"||soloState.phase==="finished";
+  return '<div class="solo-player '+(dead?"is-dead":"")+'"><div class="solo-player-face">'+soloAvatar(p,showRole)+'</div><b>'+esc(p.name)+'</b><small>'+(dead?"已淘汰":p.id==="human"?"你":"AI 玩家")+'</small>'+(dead?'<span class="solo-dead-stamp">淘汰</span>':'')+(soloState.phase==="finished"?'<em>'+esc(p.role)+'</em>':'')+'</div>';
+ }).join("");
+}
+function soloPlacementsMarkup(){
+ return soloState.placements.map((x,i)=>'<div class="solo-placement"><span>'+icons[x.card]+'</span><div><b>'+esc(x.card)+'</b><small>'+esc(x.name)+' 放置</small></div><span class="solo-placement-num">'+(i+1)+'</span></div>').join("");
+}
+function soloCarPartChips(list){
+ const rows=Array.isArray(list)?list.slice(0,8):[];
+ return rows.map(x=>'<span class="solo-car-part-chip"><i>'+(icons[x.card]||'⚙️')+'</i><b>'+esc(x.card)+'</b></span>').join("");
+}
+function renderSolo(){
+ if(!soloState){home();return}
+ document.body.classList.add("dw-solo-theme");
+ const s=soloState,h=soloHuman(),alive=soloAlive(),dead=7-alive.length;
+ let panel="";
+ const panelHead=(title,desc)=>'<div class="solo-panel-head"><div><h2>'+title+'</h2><p class="muted">'+desc+'</p></div><span class="solo-round">第 '+s.round+' / 5 輪</span></div>';
+ if(s.phase==="car_select"){
+  const cars=["越野車","轎車","房車"];
+  const carSvg=(type)=>'<svg viewBox="0 0 320 120" role="img" aria-label="'+type+'"><ellipse cx="160" cy="103" rx="123" ry="8" fill="#080d14" opacity=".6"/><path d="M28 78 L42 50 L87 42 L111 18 L213 18 L239 48 L279 55 L294 85 L25 85Z" fill="'+(type==="越野車"?'#9eac75':type==="房車"?'#80b5a7':'#7eafd0')+'" stroke="#d1e0df" stroke-width="3"/><path d="M117 23 L208 23 L231 49 L94 49Z" fill="#456a75" stroke="#c0d6d8" stroke-width="2"/><circle cx="86" cy="87" r="18" fill="#17212a" stroke="#bdcbd0" stroke-width="5"/><circle cx="240" cy="87" r="18" fill="#17212a" stroke="#bdcbd0" stroke-width="5"/><rect x="284" y="64" width="10" height="14" rx="2" fill="#f2d88f"/></svg>';
+  panel='<section class="panel solo-panel"><div class="solo-panel-head"><div><h2>AI 業主正在選車</h2><p class="muted">AI 業主會從三款車型中隨機選擇。本場單人挑戰由 AI 業主主持，真人玩家只會取得參賽職業。</p></div><span class="solo-round">0 / 5 輪</span></div><div class="solo-car-options">'+cars.map(x=>'<div class="solo-car-option '+(s.carType===x?"chosen":"")+'">'+carSvg(x)+'<b>'+x+'</b><small>'+(s.carType===x?"AI 業主選定":"候選車款")+'</small></div>').join("")+'</div><div class="notice">AI 業主選定：<b>'+esc(s.carType)+'</b>。接著將隨機分配 7 位玩家的職業。</div><button class="btn solo-primary" data-solo-action="confirm-car">確認車款，開始分配職業</button></section>';
+ }else if(s.phase==="role_reveal"){
+  panel='<section class="panel solo-panel">'+panelHead("你的角色揭露","這是你的私人身分，其他 AI 玩家不會看到。")+'<div class="solo-role-reveal">'+sprite(h.role,"role-reveal")+'<div><span class="solo-role-chip">'+(h.faction==="wolf"?"狼人陣營":"好人陣營")+'</span><h3>'+esc(h.role)+'</h3><p>'+esc(info[h.role]||"")+'</p>'+(h.role==="材料師"?'<p class="muted">材料師陣營已隨機分配：'+soloFactionName(h.faction)+'</p>':'')+'</div></div><h3>你的三張零件卡</h3><div class="solo-card-grid">'+h.cards.map(x=>'<div class="solo-part-card"><span>'+icons[x]+'</span><b>'+esc(x)+'</b></div>').join("")+'</div><button class="btn solo-primary" data-solo-action="confirm-role">確認角色，開始夜間配置</button></section>';
+ }else if(s.phase==="night"){
+  let skill="";
+  if(h.role==="工程師"&&!h.abilityUsed&&h.alive)skill='<div class="solo-skill"><div><b>🛠 工程師技能</b><small>每晚可修復一項不合理配置。</small></div><button class="btn alt" data-solo-action="repair">使用修復技能</button></div>';
+  if(h.role==="主管"&&!h.abilityUsed&&h.alive)skill='<div class="solo-skill solo-inspect"><b>🔎 主管秘密查驗</b><small>選擇一名存活 AI 玩家，查驗其陣營。</small><div class="solo-inspect-list">'+alive.filter(x=>x.isAI).map(x=>'<button class="btn soft" data-solo-action="inspect" data-solo-target="'+x.id+'">'+esc(x.name)+'　查驗</button>').join("")+'</div>'+(s.inspectResult?'<div class="notice">查驗結果：'+esc(s.inspectResult.name)+' 是'+(s.inspectResult.faction==="wolf"?"狼人":"非狼人")+'陣營。</div>':'')+'</div>';
+  const cards=h.cards.map(x=>'<button class="solo-select-card '+(s.selectedCard===x?"selected":"")+'" data-solo-action="select-card" data-solo-card="'+esc(x)+'"><span>'+icons[x]+'</span><b>'+esc(x)+'</b><small>'+(s.selectedCard===x?"已選取":"選擇此零件")+'</small></button>').join("");
+  let placeArea="";
+  if(!h.alive)placeArea='<div class="notice">你已淘汰，接下來可觀看 AI 自動進行遊戲。</div>';
+  else if(s.myPlaced)placeArea='<div class="notice success-notice">✓ 你已放置「'+esc(s.myCard)+'」，本晚配置完成。</div>'+skill+'<button class="btn solo-primary" data-solo-action="finish-night">完成本晚行動，進入白天討論</button>';
+  else placeArea='<h3 class="solo-subtitle">步驟 1：選擇一張零件卡</h3><div class="solo-card-grid pick-grid">'+cards+'</div><h3 class="solo-subtitle">步驟 2：選擇配置方式</h3>'+(s.selectedCard?'<div class="solo-chosen-part"><span>'+icons[s.selectedCard]+'</span><b>'+esc(s.selectedCard)+'</b><small>已選零件</small></div><div class="solo-place-actions"><button class="btn solo-primary" data-solo-action="place-good">✓ 合理配置</button>'+(h.faction==="wolf"?'<button class="btn red" data-solo-action="place-bad">⚠ 不合理配置</button>':'')+'</div>':'<p class="muted">先選擇零件卡，放置按鈕就會出現。')+skill;
+  panel='<section class="panel solo-panel">'+panelHead("夜間零件配置","AI 玩家已秘密完成各自的配置。輪到你選擇一張零件卡。")+'<div class="solo-steps"><span class="done">1 選擇零件</span><span class="'+(s.selectedCard?"active":"")+'">2 確認配置</span><span class="'+(s.myPlaced?"active":"")+'">3 完成本晚</span></div>'+placeArea+'</section>';
+ }else if(s.phase==="day"){
+  panel='<section class="panel solo-panel">'+panelHead("白天討論","AI 玩家依序提出觀察，讀完後也可以留下你的看法。")+'<div class="solo-placement-board"><h3>本晚露營車配置</h3><div class="solo-placement-grid">'+soloPlacementsMarkup()+'</div></div><div class="solo-ai-talk">'+s.messages.filter(x=>x.id!=="human").map(x=>'<div class="solo-message"><div class="solo-message-avatar">'+soloAvatar(soloPlayer(x.id))+'</div><div><b>'+esc(x.name)+'</b><p>'+esc(x.content)+'</p></div></div>').join("")+'</div>'+(s.humanSpoke?'<div class="notice success-notice">✓ 你的發言已記錄。</div><button class="btn solo-primary" data-solo-action="begin-vote">所有人發言完成，進入投票</button>':'<form id="soloSpeechForm" class="solo-speech-form"><label class="muted">你的推理與觀察</label><textarea id="soloSpeech" maxlength="120" rows="3" placeholder="例如：我覺得剛才的零件配置有點奇怪……" required></textarea><button class="btn solo-primary">送出發言</button></form>')+'</section>';
+ }else if(s.phase==="vote"){
+  const choices=alive.filter(x=>x.id!=="human");
+  panel='<section class="panel solo-panel">'+panelHead("匿名投票","選出你認為是雷包的玩家。AI 也會各自投下一票。")+'<div class="solo-vote-progress"><span style="width:'+(s.humanVote?100:0)+'%"></span></div><div class="solo-vote-grid">'+choices.map(x=>'<button class="solo-vote-card '+(s.humanVote===x.id?"selected":"")+'" data-solo-action="select-vote" data-solo-target="'+x.id+'"><span class="solo-vote-face">'+soloAvatar(x)+'</span><b>'+esc(x.name)+'</b><small>'+(s.humanVote===x.id?"已選擇":"選擇投票")+'</small><em>'+(s.humanVote===x.id?"✓":"＋")+'</em></button>').join("")+'</div>'+(s.humanVote?'<div class="solo-vote-confirm"><span>你選擇：<b>'+esc(soloPlayer(s.humanVote).name)+'</b></span><button class="btn red" data-solo-action="confirm-vote">確認匿名投票</button></div>':'<p class="muted">點選一位玩家後，再確認送出投票。</p>')+(s.notice?'<p class="notice">'+esc(s.notice)+'</p>':'')+'</section>';
+ }else if(s.phase==="boss"){
+  panel='<section class="panel solo-panel">'+panelHead("BOSS 最後指派","你是被投票淘汰的 BOSS，可以指定一名存活玩家陪葬。")+'<div class="solo-vote-grid">'+alive.map(x=>'<button class="solo-vote-card '+(s.bossTarget===x.id?"selected":"")+'" data-solo-action="select-boss" data-solo-target="'+x.id+'"><span class="solo-vote-face">'+soloAvatar(x)+'</span><b>'+esc(x.name)+'</b><small>指定陪葬</small></button>').join("")+'</div><button class="btn red solo-primary" data-solo-action="confirm-boss" '+(s.bossTarget?"":"disabled")+'>確認指定陪葬</button></section>';
+ }else if(s.phase==="next_round"){
+  panel='<section class="panel solo-panel">'+panelHead("本局投票結果","玩家已淘汰，繼續查看陣營勝負。")+'<div class="notice">'+esc(s.notice||"本局結束。")+'</div><div class="solo-round-summary">'+s.roundLog.slice(-5).map(x=>'<p>'+esc(x)+'</p>').join("")+'</div>'+(h.alive?'<button class="btn solo-primary" data-solo-action="next-round">進入第 '+(s.round+1)+' 局</button>':'<p class="muted">你已淘汰，接下來由 AI 自動完成剩餘局數。</p><button class="btn solo-primary" data-solo-action="auto-finish">觀看 AI 完成後續局數</button>')+'</section>';
+ }else if(s.phase==="finished"){
+  panel='<section class="panel solo-panel">'+panelHead("遊戲結束","所有玩家身分已公開。")+'<div class="solo-result '+(s.winner==="good"?"good-result":"wolf-result")+'"><span>'+(s.winner==="good"?"🏆":"🐺")+'</span><h2>'+esc(s.result)+'</h2><p>'+(s.winner==="good"?"合理設計成功完成！":"狼人陣營取得勝利。")+'</p></div><h3>角色揭露</h3><div class="solo-final-roles">'+s.players.map(x=>'<div class="solo-final-role '+(x.alive?"":"is-dead")+'">'+sprite(x.role)+'<div><b>'+esc(x.name)+'</b><small>'+esc(x.role)+' · '+soloFactionName(x.faction)+(x.alive?" · 存活":" · 淘汰")+'</small></div></div>').join("")+'</div><button class="btn solo-primary" data-solo-action="new-game">再玩一局（重新隨機分配）</button></section>';
+ }
+ const phaseLabel={car_select:"AI 業主選車",role_reveal:"秘密揭露",night:"組裝",day:"討論",vote:"投票",boss:"BOSS 指派",next_round:"局數結算",finished:"遊戲結束"}[s.phase]||"單人模式";
+ const navStep=s.phase==="car_select"||s.phase==="role_reveal"?0:s.phase==="night"?1:s.phase==="day"?2:3;
+ const nav='<nav class="solo-tabs">'+["選車","組裝","討論","投票"].map((x,i)=>'<span class="'+(i===navStep?"active":i<navStep?"done":"")+'">'+["✦","🔧","💬","🗳️"][i]+' '+x+'</span>').join("")+'<b>第 '+(s.phase==="car_select"?0:s.round)+'/5 輪</b></nav>';
+ app.innerHTML='<div class="solo-shell"><header class="solo-top"><div><strong>DESIGN WEREWOLF</strong><small>單人 AI 挑戰 · AI 業主主持 · 1 真人 + 6 AI</small></div><span class="solo-phase">'+phaseLabel+'</span></header>'+nav+'<section class="solo-world"><div class="solo-world-head"><div><h2>露營車設計工作室</h2><p>AI 業主主持中 · 不列入 7 位玩家 · 1 真人 + 6 AI</p></div><span class="solo-alive-count">存活 '+alive.length+' / 7</span></div><div class="solo-car-board"><div><small>業主的車</small><b>'+esc(s.carType||"等待選車")+'</b></div><div class=\"solo-car-visual\"><svg viewBox="0 0 640 200" role="img" aria-label="露營車設計圖"><ellipse cx="320" cy="173" rx="245" ry="12" fill="#080d14" opacity=".65"/><path d="M65 135 L86 85 Q95 76 125 72 L185 31 Q195 24 214 24 L402 24 Q421 24 435 39 L480 84 L555 95 Q570 98 578 118 L584 145 L65 145Z" fill="#7fa9ba" stroke="#c6d9dd" stroke-width="5"/><path d="M199 35 L399 35 L436 85 L165 85Z" fill="#466b76" stroke="#b8d2d7" stroke-width="4"/><path d="M75 123 L574 123 L584 145 L65 145Z" fill="#53646d" stroke="#b7c8cc" stroke-width="4"/><circle cx="190" cy="148" r="30" fill="#17212a" stroke="#ccd6d8" stroke-width="7"/><circle cx="190" cy="148" r="13" fill="#899ba2"/><circle cx="490" cy="148" r="30" fill="#17212a" stroke="#ccd6d8" stroke-width="7"/><circle cx="490" cy="148" r="13" fill="#899ba2"/><rect x="565" y="111" width="17" height="18" rx="3" fill="#f0d68c"/></svg><div class=\"solo-car-part-layer\">'+soloCarPartChips(s.placements)+'</div></div><small class="solo-car-caption">'+(s.carType?'AI 業主已選定車款':'等待 AI 業主選車')+'</small></div><div class="solo-roster">'+soloPlayerCards()+'</div><div class="solo-world-foot"><span>已淘汰 '+dead+' 人</span><span>玩家不會被分配為業主</span></div></section>'+panel+'<section class="panel solo-footer"><button class="btn alt" data-solo-action="exit">離開單人模式</button><button class="btn soft" data-solo-action="save">儲存並同步畫面</button></section></div>';
+}
+function soloStartNight(){
+ const s=soloState,h=soloHuman();s.phase="night";s.selectedCard="";s.myPlaced=false;s.myCard="";s.humanSpoke=false;s.humanVote="";s.votes=[];s.inspectResult=null;s.bossTarget="";
+ s.placements=s.players.filter(x=>x.isAI&&x.alive).map(p=>({id:"p"+Math.random().toString(36).slice(2),userId:p.id,name:p.name,card:p.cards[Math.floor(Math.random()*p.cards.length)],bad:p.faction==="wolf"&&Math.random()<.58,repaired:false}));
+ const aiEngineer=s.players.find(x=>x.isAI&&x.alive&&x.role==="工程師");
+ if(aiEngineer){const bad=s.placements.filter(x=>x.bad);if(bad.length&&Math.random()<.65){const chosen=bad[Math.floor(Math.random()*bad.length)];chosen.bad=false;chosen.repaired=true}}
+ s.notice="AI 玩家已完成秘密配置，請你選擇零件。";soloPersist();renderSolo();
+}
+function soloAddLog(msg){soloState.roundLog.push("第 "+soloState.round+" 局："+msg)}
+function soloRepair(){
+ const s=soloState,h=soloHuman();if(h.role!=="工程師"||h.abilityUsed||!h.alive)return;
+ const bad=s.placements.filter(x=>x.bad&&!x.repaired);
+ if(bad.length){const chosen=bad[Math.floor(Math.random()*bad.length)];chosen.bad=false;chosen.repaired=true;s.notice="工程師技能成功修復一項不合理配置。"}
+ else s.notice="檢查完成：目前沒有可修復的不合理配置。";
+ h.abilityUsed=true;soloPersist();renderSolo();
+}
+function soloInspect(id){
+ const h=soloHuman(),p=soloPlayer(id);if(h.role!=="主管"||h.abilityUsed||!p||!p.alive)return;
+ const s=soloState;s.inspectResult={name:p.name,faction:p.faction};s.notice="查驗完成，結果僅你可見。";h.abilityUsed=true;soloPersist();renderSolo();
+}
+function soloBeginDay(){
+ const s=soloState;s.phase="day";s.messages=[];
+ const aiPlaced=s.placements.filter(x=>x.userId!=="human");
+ const lines=[p=>"我放置的是「"+(aiPlaced.find(x=>x.userId===p.id)?.card||"車體零件")+"」，我認為這個位置符合車輛使用情境。",p=>"我想再確認「"+(aiPlaced.find(x=>x.userId===p.id)?.card||"這項零件")+"」與車體結構的搭配，安全性不能忽略。",p=>"我注意到目前零件類型不少，建議先確認功能是否合理，再決定外觀。",p=>"我比較在意車體完整性，剛才的配置有沒有其他人發現不協調的地方？",p=>"我的零件配置應該沒問題，不過也想聽聽大家怎麼判斷。",p=>"目前線索還不夠，我想先聽大家說明各自的操作。"];
+ s.players.filter(x=>x.isAI&&x.alive).forEach((p,i)=>s.messages.push({id:p.id,name:p.name,content:lines[(i+s.round-1)%lines.length](p)}));
+ s.notice="AI 玩家已完成發言，現在輪到你發表看法。";soloPersist();renderSolo();
+}
+function soloCastAIAndTally(){
+ const s=soloState,alive=soloAlive(),human=soloHuman(),counts={};
+ const ai=alive.filter(x=>x.isAI);
+ ai.forEach(p=>{
+  const options=alive.filter(x=>x.id!==p.id);
+  if(!options.length)return;
+  let pool=options;
+  if(p.faction==="wolf"){const good=options.filter(x=>x.faction!=="wolf");if(good.length)pool=good}
+  const target=pool[Math.floor(Math.random()*pool.length)];counts[target.id]=(counts[target.id]||0)+1;s.votes.push({voter:p.id,target:target.id});
+ });
+ if(human.alive&&s.humanVote){counts[s.humanVote]=(counts[s.humanVote]||0)+1;s.votes.push({voter:"human",target:s.humanVote})}
+ const high=Math.max(0,...Object.values(counts)),leaders=Object.keys(counts).filter(id=>counts[id]===high);
+ if(leaders.length!==1){
+  s.tieCount++;s.humanVote="";s.votes=[];s.notice="本輪平票，請重新投票。";s.phase="vote";soloPersist();renderSolo();return;
+ }
+ const out=soloPlayer(leaders[0]);out.alive=false;soloAddLog(out.name+" 在投票中被淘汰。");
+ if(out.role==="BOSS"){
+  const others=soloAlive();
+  if(out.id==="human"){s.phase="boss";s.notice="你是 BOSS，請指定一位存活玩家陪葬。";soloPersist();renderSolo();return}
+  if(others.length){const victim=others[Math.floor(Math.random()*others.length)];victim.alive=false;soloAddLog("BOSS 指定 "+victim.name+" 陪葬。")}
+ }
+ soloEndRound();
+}
+function soloEndRound(){
+ const s=soloState,alive=soloAlive(),wolves=alive.filter(x=>x.faction==="wolf").length,goods=alive.length-wolves;
+ if(wolves===0){s.winner="good";s.result="好人陣營勝利"}
+ else if(wolves>=goods){s.winner="wolf";s.result="狼人陣營勝利"}
+ else if(s.round>=5){s.winner="wolf";s.result="狼人陣營勝利（第五輪結束仍有狼人存活）"}
+ if(s.winner){s.phase="finished";s.notice=s.result}
+ else{s.phase="next_round";s.notice="本局結束，尚未分出勝負。"}
+ soloPersist();renderSolo();
+}
+function soloRunAutoRound(){
+ const s=soloState;
+ while(s.round<5&&!s.winner){
+  s.round++;
+  const alive=soloAlive();s.placements=alive.filter(x=>x.isAI).map(p=>({id:"auto"+Math.random(),userId:p.id,name:p.name,card:p.cards[Math.floor(Math.random()*p.cards.length)],bad:p.faction==="wolf"&&Math.random()<.58}));
+  const counts={};alive.filter(x=>x.isAI).forEach(p=>{const options=alive.filter(x=>x.id!==p.id);let pool=options;if(p.faction==="wolf"){const good=options.filter(x=>x.faction!=="wolf");if(good.length)pool=good}if(pool.length){const t=pool[Math.floor(Math.random()*pool.length)];counts[t.id]=(counts[t.id]||0)+1}});
+  const max=Math.max(0,...Object.values(counts)),leaders=Object.keys(counts).filter(id=>counts[id]===max);
+  const victim=soloPlayer(leaders.length===1?leaders[0]:alive.filter(x=>x.isAI)[0]?.id);if(victim){victim.alive=false;soloAddLog(victim.name+" 被 AI 投票淘汰。");if(victim.role==="BOSS"){const rest=soloAlive();if(rest.length){const b=rest[Math.floor(Math.random()*rest.length)];b.alive=false;soloAddLog("BOSS 指定 "+b.name+" 陪葬。")}}}
+  const remaining=soloAlive(),w=remaining.filter(x=>x.faction==="wolf").length,g=remaining.length-w;
+  if(w===0){s.winner="good";s.result="好人陣營勝利"}
+  else if(w>=g){s.winner="wolf";s.result="狼人陣營勝利"}
+  else if(s.round>=5){s.winner="wolf";s.result="狼人陣營勝利（第五輪結束仍有狼人存活）"}
+ }
+ s.phase="finished";if(!s.result)s.result=s.winner==="good"?"好人陣營勝利":"狼人陣營勝利";soloPersist();renderSolo();
+}
+function soloNextRound(){
+ if(!soloHuman().alive){soloRunAutoRound();return}
+ soloState.round++;soloState.players.forEach(x=>x.abilityUsed=false);soloStartNight();
+}
+function soloAction(action,el){
+ const s=soloState,h=soloHuman();
+ if(!s)return;
+ if(action==="confirm-car"){s.phase="role_reveal";s.notice="AI 業主已完成選車，7 位玩家職業已隨機分配。";soloPersist();renderSolo();return}
+ if(action==="confirm-role"){soloStartNight();return}
+ if(action==="select-card"){s.selectedCard=el.dataset.soloCard;soloPersist();renderSolo();return}
+ if(action==="place-good"||action==="place-bad"){
+  if(!s.selectedCard){notify("請先選擇一張零件卡");return}
+  s.myPlaced=true;s.myCard=s.selectedCard;
+  h.cards=h.cards.filter(x=>x!==s.selectedCard);const drawPool=SOLO_PARTS.filter(x=>!h.cards.includes(x)&&x!==s.selectedCard);h.cards.push(soloShuffle(drawPool)[0]||s.selectedCard);
+  s.placements.push({id:"human-placement",userId:"human",name:h.name,card:s.selectedCard,bad:action==="place-bad",repaired:false});
+  s.notice="零件已放置。可以使用角色技能，或完成本晚行動。";s.selectedCard="";soloPersist();renderSolo();return
+ }
+ if(action==="repair"){soloRepair();return}
+ if(action==="inspect"){soloInspect(el.dataset.soloTarget);return}
+ if(action==="finish-night"){soloBeginDay();return}
+ if(action==="begin-vote"){s.phase="vote";s.humanVote="";s.notice="請選擇一位存活玩家投票。";soloPersist();renderSolo();return}
+ if(action==="send-speech"){const text=$( "soloSpeech")?.value?.trim();if(!text){notify("請先輸入你的發言");return}s.messages.push({id:"human",name:h.name,content:text});s.humanSpoke=true;s.notice="發言已記錄，可以進入投票。";soloPersist();renderSolo();return}
+ if(action==="select-vote"){s.humanVote=el.dataset.soloTarget;s.notice="已選擇投票對象，請確認後送出。";soloPersist();renderSolo();return}
+ if(action==="confirm-vote"){if(!s.humanVote){notify("請先選擇投票對象");return}s.votes=[];soloCastAIAndTally();return}
+ if(action==="select-boss"){s.bossTarget=el.dataset.soloTarget;soloPersist();renderSolo();return}
+ if(action==="confirm-boss"){const victim=soloPlayer(s.bossTarget);if(!victim||!victim.alive){notify("請選擇一位存活玩家");return}victim.alive=false;soloAddLog("你指定 "+victim.name+" 陪葬。");s.bossTarget="";soloEndRound();return}
+ if(action==="next-round"){soloNextRound();return}
+ if(action==="auto-finish"){soloRunAutoRound();return}
+ if(action==="new-game"){const name=h.name;soloStartGame(name);return}
+ if(action==="save"){soloPersist();notify("單人遊戲進度已儲存");return}
+ if(action==="exit"){soloState=null;localStorage.removeItem("dw_solo_state");history.replaceState({},"",location.pathname);document.body.classList.remove("dw-solo-theme");home();return}
+}
+document.addEventListener("click",e=>{
+ const soloBtn=e.target.closest("[data-solo-action]");
+ if(soloBtn){e.preventDefault();soloAction(soloBtn.dataset.soloAction,soloBtn);return}
+});
+document.addEventListener("submit",e=>{
+ const f=e.target;
+ 
+ if(f?.id==="soloSpeechForm"){e.preventDefault();soloAction("send-speech",f);return}
+});
+
+
+
+Promise.resolve().then(()=>start()).catch(e=>{app.innerHTML='<section class="panel"><h2>無法連線</h2><p class="notice">'+esc(e.message)+'</p><p class="muted">請確認匿名登入已開啟。</p></section>';status("",true)})
+/* 3D character model uploader: one upload is shared by every player. */
+(function installRoleModelManager(){
+ const launch=document.createElement("button");launch.className="dw3d-launcher";launch.type="button";launch.textContent="上傳角色模型";launch.setAttribute("aria-label","管理共享的 3D 角色模型");
+ const panel=document.createElement("section");panel.className="dw3d-panel";panel.innerHTML='<button type="button" class="dw3d-close" aria-label="關閉">關閉</button><h3>匯入 3D 角色模型</h3><p>選取完整角色 ZIP 可一次更新 7 個角色。若只補上主管，請選擇「設計狼人殺_僅補上主管模型.zip」或 supervisor.glb。模型對應：1 工程師、2 材料師、3 BOSS、4 主管、6 業主、8 設計師、9 雷包。上傳後所有玩家共用新版 3D 角色。</p><input id="dw3d-files" type="file" accept=".zip,.glb,model/gltf-binary" multiple><button type="button" id="dw3d-upload">上傳並套用</button><div class="dw3d-status" id="dw3d-status">角色對應：工程師、材料師、BOSS、主管、業主、設計師、雷包。</div>';
+ document.body.append(launch,panel);
+ launch.addEventListener("click",()=>panel.classList.toggle("open"));
+ panel.querySelector(".dw3d-close").addEventListener("click",()=>panel.classList.remove("open"));
+ const input=panel.querySelector("#dw3d-files"),button=panel.querySelector("#dw3d-upload"),status=panel.querySelector("#dw3d-status");
+ button.addEventListener("click",async()=>{
+  const files=[...input.files];if(!files.length){status.textContent="請先選擇 ZIP 匯入包或 GLB 檔案。";return}
+  button.disabled=true;button.textContent="上傳中…";
+  try{
+   const expected=Object.values(roleModelFiles),found=new Map();
+   for(const f of files){
+    if(f.name.toLowerCase().endsWith(".zip")){
+     const mod=await import("https://cdn.jsdelivr.net/npm/jszip@3.10.1/+esm"),JSZip=mod.default||mod,zip=await JSZip.loadAsync(f);
+     for(const filename of expected){const path=Object.keys(zip.files).find(k=>!zip.files[k].dir&&k.split("/").pop().toLowerCase()===filename.toLowerCase());if(path)found.set(filename,await zip.files[path].async("blob"))}
+    }else if(f.name.toLowerCase().endsWith(".glb")){const name=f.name.split("/").pop().toLowerCase();if(expected.includes(name))found.set(name,f)}
+   }
+   const selected=expected.filter(x=>found.has(x));if(!selected.length)throw new Error("沒有找到支援的角色 GLB 檔案。請選擇 supervisor.glb 或角色模型 ZIP。");for(let i=0;i<selected.length;i++){
+    const name=selected[i],blob=found.get(name);status.textContent="正在上傳 "+(i+1)+"/"+selected.length+"："+name;
+    const {error}=await sb.storage.from("role-models").upload(name,blob,{upsert:true,contentType:"model/gltf-binary",cacheControl:"3600"});if(error)throw error;
+   }
+   status.textContent="完成！已更新 "+selected.length+" 個角色模型；未選取的角色保持原狀。正在重新載入遊戲。";
+   setTimeout(()=>location.reload(),1200);
+  }catch(e){status.textContent="上傳失敗："+(e?.message||String(e));button.disabled=false;button.textContent="重新上傳"}
+ });
+ const viewerScript=document.createElement("script");
+ viewerScript.type="module";
+ viewerScript.src="https://cdn.jsdelivr.net/npm/@google/model-viewer@4.1.0/dist/model-viewer.min.js";
+ const bindViewer=el=>{
+  if(!el.matches?.("model-viewer.dw-role-viewer")||el.dataset.dwBound)return;
+  el.dataset.dwBound="1";
+  el.addEventListener("load",()=>{el.parentElement?.classList.add("dw-model-loaded");el.parentElement?.classList.remove("dw-model-failed")});
+  el.addEventListener("error",()=>{el.parentElement?.classList.add("dw-model-failed");console.error("3D role model failed:",el.getAttribute("data-dw-src"))});
+  const src=el.getAttribute("data-dw-src");
+  if(src)el.setAttribute("src",src);
+ };
+ const scanRoleViewers=()=>{
+  if(!customElements.get("model-viewer"))return;
+  document.querySelectorAll("model-viewer.dw-role-viewer").forEach(bindViewer);
+ };
+ const roleViewerObserver=new MutationObserver(scanRoleViewers);
+ roleViewerObserver.observe(document.body,{childList:true,subtree:true});
+ viewerScript.addEventListener("load",()=>customElements.whenDefined("model-viewer").then(scanRoleViewers));
+ viewerScript.addEventListener("error",()=>console.error("Unable to load model-viewer library"));
+ document.head.appendChild(viewerScript);
+ })();
+
+</script></body></html>
