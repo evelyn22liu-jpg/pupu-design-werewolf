@@ -20,6 +20,7 @@
 .dw-role-viewer{position:absolute;inset:0;width:100%;height:100%;opacity:1;background:transparent;--poster-color:transparent;pointer-events:none;}
 .dw-role-sprite.dw-model-loaded{background-image:none!important}
 .dw-role-sprite.dw-model-loaded .dw-role-viewer{opacity:1}
+.dw-role-sprite.dw-model-failed .dw-role-viewer{opacity:0!important}
 .rolebox .dw-role-viewer{pointer-events:auto}
 .bubble-face .dw-role-sprite{border:0!important;border-radius:50%!important;box-shadow:none!important;background-color:transparent!important}
 .bubble-face .dw-role-viewer{border-radius:50%;}
@@ -618,18 +619,45 @@ Promise.resolve().then(()=>start()).catch(e=>{app.innerHTML='<section class="pan
    setTimeout(()=>location.reload(),1200);
   }catch(e){status.textContent="上傳失敗："+(e?.message||String(e));button.disabled=false;button.textContent="重新上傳"}
  });
- const viewerScript=document.createElement("script");
- viewerScript.type="module";
- viewerScript.src="https://cdn.jsdelivr.net/npm/@google/model-viewer@4.1.0/dist/model-viewer.min.js";
+
+ // Load the rendering engine explicitly and verify registration; module-script
+ // "load" alone does not guarantee that a custom element has been defined.
+ const modelUrls=[
+  "https://cdn.jsdelivr.net/npm/@google/model-viewer@4.1.0/dist/model-viewer.min.js",
+  "https://unpkg.com/@google/model-viewer@4.1.0/dist/model-viewer.min.js",
+  "https://esm.sh/@google/model-viewer@4.1.0"
+ ];
+ const setViewerState=(el,state,message="")=>{
+  const wrapper=el.parentElement;
+  if(!wrapper)return;
+  wrapper.classList.toggle("dw-model-loaded",state==="loaded");
+  wrapper.classList.toggle("dw-model-failed",state==="failed");
+  let notice=wrapper.querySelector(".dw-model-notice");
+  if(state==="loaded"){notice?.remove();return}
+  if(!notice && el.closest(".solo-role-gallery")){
+   notice=document.createElement("span");notice.className="dw-model-notice";
+   notice.style.cssText="position:absolute;left:8px;right:8px;bottom:8px;padding:6px 7px;border-radius:6px;background:#17191dcc;color:#f4e8d5;font-size:11px;text-align:center;pointer-events:none;z-index:3";
+   wrapper.appendChild(notice);
+  }
+  if(notice)notice.textContent=message||"正在載入 3D 模型…";
+ };
  const bindViewer=el=>{
   if(!el.matches?.("model-viewer.dw-role-viewer")||el.dataset.dwBound)return;
   el.dataset.dwBound="1";
-  el.addEventListener("load",()=>{el.parentElement?.classList.add("dw-model-loaded");el.parentElement?.classList.remove("dw-model-failed")});
-  if(el.loaded){el.parentElement?.classList.add("dw-model-loaded");el.parentElement?.classList.remove("dw-model-failed")}
-  el.addEventListener("error",()=>{el.parentElement?.classList.add("dw-model-failed");console.error("3D role model failed:",el.getAttribute("data-dw-src"))});
-  const src=el.getAttribute("data-dw-src");
-  if(src && el.getAttribute("src")!==src)el.setAttribute("src",src);
-  if(el.classList.contains("dw-role-viewer") && el.closest(".solo-role-gallery")){el.setAttribute("camera-controls","");el.setAttribute("disable-zoom","");}
+  if(el.closest(".solo-role-gallery")){
+   el.setAttribute("camera-controls","");
+   el.setAttribute("disable-zoom","");
+   el.style.pointerEvents="auto";
+   el.style.touchAction="none";
+  }
+  const onLoaded=()=>setViewerState(el,"loaded");
+  el.addEventListener("load",onLoaded);
+  el.addEventListener("error",event=>{
+   console.error("3D GLB rendering error",el.getAttribute("src"),event);
+   setViewerState(el,"failed","3D 模型載入失敗，請重新整理");
+  });
+  if(el.loaded)onLoaded();
+  else setViewerState(el,"loading","正在載入 3D 模型…");
  };
  const scanRoleViewers=()=>{
   if(!customElements.get("model-viewer"))return;
@@ -637,9 +665,26 @@ Promise.resolve().then(()=>start()).catch(e=>{app.innerHTML='<section class="pan
  };
  const roleViewerObserver=new MutationObserver(scanRoleViewers);
  roleViewerObserver.observe(document.body,{childList:true,subtree:true});
- viewerScript.addEventListener("load",()=>customElements.whenDefined("model-viewer").then(scanRoleViewers));
- viewerScript.addEventListener("error",()=>{console.warn("Primary model-viewer CDN failed, trying alternate");const backup=document.createElement("script");backup.type="module";backup.src="https://unpkg.com/@google/model-viewer@4.1.0/dist/model-viewer.min.js";backup.addEventListener("load",()=>customElements.whenDefined("model-viewer").then(scanRoleViewers));document.head.appendChild(backup)});
- document.head.appendChild(viewerScript);
+ const loadEngine=async()=>{
+  if(customElements.get("model-viewer")){scanRoleViewers();return}
+  for(const url of modelUrls){
+   try{
+    await import(url);
+    await Promise.race([
+     customElements.whenDefined("model-viewer"),
+     new Promise((_,reject)=>setTimeout(()=>reject(new Error("registration timeout")),10000))
+    ]);
+    scanRoleViewers();
+    console.info("3D renderer loaded:",url);
+    return;
+   }catch(error){console.warn("3D renderer source unavailable:",url,error)}
+  }
+  document.querySelectorAll(".solo-role-gallery model-viewer.dw-role-viewer").forEach(el=>{
+   setViewerState(el,"failed","無法載入 3D 元件，請檢查網路連線");
+  });
+ };
+ void loadEngine();
+
  })();
 
 </script></body></html>
