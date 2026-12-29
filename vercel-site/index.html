@@ -255,6 +255,12 @@ body.dw-home-theme .btn{background:linear-gradient(110deg,#ead2a3,#c88d54);color
 .dw-part-preview{border-style:dashed!important;outline:2px solid #f0d081;animation:dw-preview-pulse 1.2s ease-in-out infinite}
 @keyframes dw-preview-pulse{50%{opacity:.65;transform:translate(-50%,-50%) scale(1.12)}}
 .solo-car-visual .dw-installed-parts{inset:0 0 auto;height:100%;aspect-ratio:640/200}
+
+/* Scaled component illustrations on the car itself, visible on mobile and desktop. */
+.dw-installed-part{min-width:42px;max-width:86px;padding:2px 4px;background:#162b36e8;border:1px solid #b6d7df;border-radius:8px;z-index:1}
+.dw-installed-part svg{width:clamp(25px,4vw,44px)!important;height:clamp(25px,4vw,44px)!important;display:block;filter:drop-shadow(0 1px 3px #0008)}
+.dw-installed-part small{font-size:clamp(8px,1vw,11px);line-height:1.15;white-space:nowrap}
+@media(max-width:560px){.dw-installed-part{min-width:30px;padding:1px 2px}.dw-installed-part svg{width:25px!important;height:25px!important}.dw-installed-part small{font-size:8px}}
 </style><script type="module" src="/vendor/model-viewer.min.js"></script>
 </head><body><main>
 <header class="top"><div class="brand"><div class="mark">🚐</div><div><h1>設計狼人殺</h1><small>DESIGN WEREWOLF · 多人情境互動版</small></div></div><div class="status" id="status">● 連線中</div></header>
@@ -303,14 +309,27 @@ function renderLobby(){app.innerHTML='<section class="panel"><div class="dialogh
 // Shared placement visualizer for solo and multiplayer; uses the persisted placements.
 function dwPartOverlay(list){
  const rows=Array.isArray(list)?list:[];
- const spots={"車輪":[[24,77],[76,77]],"車窗":[[42,37],[61,37]],"車門把":[[65,58]],"雨刷":[[48,46]],"風扇":[[51,30]],"紗窗":[[58,39]],"後照鏡":[[79,48]],"油漆桶":[[39,65]],"車棚":[[50,16]],"車頂行李架":[[50,12]],"車底盤":[[50,83]],"車門":[[65,58]],"擋風玻璃":[[49,37]],"引擎蓋":[[83,59]],"車頂":[[50,18]],"車頭燈":[[91,70]]};
+ const spots={"車輪":[[27,75],[75,75]],"輪胎":[[27,75],[75,75]],"車窗":[[40,38],[61,38]],"車門把":[[64,56]],"雨刷":[[48,48]],"風扇":[[52,30]],"紗窗":[[58,39]],"後照鏡":[[80,50]],"油漆桶":[[39,63]],"車棚":[[50,20]],"車頂行李架":[[50,12]],"車底盤":[[50,82]],"車門":[[66,56]],"擋風玻璃":[[48,39]],"引擎蓋":[[83,61]],"車頂":[[50,22]],"車頭燈":[[89,68]]};
+ const art={
+ "車輪":'<circle cx="24" cy="24" r="21" fill="#1c2831" stroke="#b9d2d8" stroke-width="5"/><circle cx="24" cy="24" r="12" fill="#738d9b" stroke="#e3edf0" stroke-width="3"/><circle cx="24" cy="24" r="4" fill="#f5dca4"/>',
+ "車窗":'<path d="M5 10H43L38 38H9Z" fill="#7ab4c9" fill-opacity=".8" stroke="#e0f0f5" stroke-width="3"/><path d="M17 11L11 35" stroke="#d6f3ff" stroke-width="3"/>',
+ "車門":'<path d="M10 5H38V43H10Z" fill="#648d98" stroke="#c4e2e7" stroke-width="3"/><path d="M13 9H35V22H13Z" fill="#9ccbd7"/><path d="M29 29H35" stroke="#f7d78c" stroke-width="3"/>',
+ "擋風玻璃":'<path d="M9 7H39L44 40H4Z" fill="#7ab4c9" fill-opacity=".82" stroke="#e0f0f5" stroke-width="3"/><path d="M21 9L12 38" stroke="#e4f6fa" stroke-width="3"/>',
+ "雨刷":'<path d="M6 37L40 11M16 31L37 15" stroke="#c4d5dc" stroke-width="5" stroke-linecap="round"/><circle cx="6" cy="37" r="5" fill="#e4edf0"/>',
+ "後照鏡":'<path d="M8 25Q8 12 24 12Q40 12 40 25Q40 37 24 37Q8 37 8 25Z" fill="#85b2be" stroke="#d6e5e9" stroke-width="4"/><path d="M24 37V44" stroke="#d6e5e9" stroke-width="4"/>',
+ "車頭燈":'<path d="M5 11L40 7L43 38L8 39Z" fill="#d9e8d0" stroke="#d0d9de" stroke-width="3"/><circle cx="25" cy="24" r="11" fill="#ffe0a0"/>',
+ "引擎蓋":'<path d="M4 30L16 12H40L45 31L34 39H8Z" fill="#648c97" stroke="#d1e5e8" stroke-width="3"/>',
+ "車頂":'<path d="M5 33L16 13H39L44 33Z" fill="#648c97" stroke="#d1e5e8" stroke-width="3"/>'
+ };
+ art["輪胎"]=art["車輪"];art["紗窗"]=art["車窗"];
  const seen={};
  return '<div class="dw-installed-parts" aria-label="已安裝零件">'+rows.map((p,i)=>{
   const name=String(p.card||p.part||p.name||p.part_name||p.material_name||"零件");
   const arr=spots[name]||[[34+(i%4)*12,52+Math.floor(i/4)*9]];
   const n=seen[name]||0;seen[name]=n+1;
   const pos=arr[n%arr.length],x=pos[0]+Math.floor(n/arr.length)*4,y=pos[1];
-  return '<span class="dw-installed-part '+(p.preview?'dw-part-preview':'')+'" style="left:'+x+'%;top:'+y+'%" title="'+esc(name)+'" aria-label="'+esc(name)+'"><span>'+esc(icons[name]||"🔧")+'</span><small>'+esc(name)+'</small></span>';
+  const graphic=art[name]?'<svg viewBox="0 0 48 48" aria-hidden="true">'+art[name]+'</svg>':'<span>'+esc(icons[name]||"🔧")+'</span>';
+  return '<span class="dw-installed-part '+(p.preview?'dw-part-preview':'')+'" style="left:'+x+'%;top:'+y+'%" title="'+esc(name)+'" aria-label="'+esc(name)+'">'+graphic+'<small>'+esc(name)+(p.preview?' · 預覽':'')+'</small></span>';
  }).join("")+'</div>';
 }
 function liveCarPartChips(list){
@@ -319,7 +338,7 @@ function liveCarPartChips(list){
 }
 function scene(){
  const r=game.room,m=game.me,s=game.mySecret,ph=r.phase,speaker=game.players.find(p=>p.user_id===r.current_speaker_user_id),alive=game.players.filter(p=>!p.is_host&&p.is_alive);
- let page='<section class="world"><div class="sun"></div><div class="bar"><div><strong>露營車設計工作室</strong><small>第 '+r.round_no+' 局 · '+alive.length+' 位存活</small></div><span class="phase">'+phase(ph)+'</span></div><div class="ground"></div><div class="van" data-scene="van"><div class="vanroof"></div><div class="vanbody"></div><div class="window"></div><div class="window two"></div><div class="wheel"></div><div class="wheel two"></div><div class=\"van-part-layer\">'+liveCarPartChips(game.placements||[])+'</div>'+dwPartOverlay(game.placements||[])+'</div><div class="table" data-scene="van">露營車設計台</div><button class="hot partsbox" data-scene="parts"><span>🧰</span><small>零件箱</small></button><button class="hot toolbox" data-scene="tools"><span>🛠️</span><small>工具台</small></button><button class="hot board" data-scene="board"><span>📋</span><small>任務板</small></button><button class="hot camp" data-scene="camp"><span>⛺</span><small>露營區</small></button><div class="chars">'+chars()+'</div><div class="sceneHint"><span>'+(picked?'已選擇「'+esc(picked)+'」· 點擊中央露營車放置':'點選角色或場景物件互動')+'</span><span class="hintpill" data-action="copy">邀請玩家 +</span></div></section>';
+ let page='<section class="world"><div class="sun"></div><div class="bar"><div><strong>露營車設計工作室</strong><small>第 '+r.round_no+' 局 · '+alive.length+' 位存活</small></div><span class="phase">'+phase(ph)+'</span></div><div class="ground"></div><div class="van" data-scene="van"><div class="vanroof"></div><div class="vanbody"></div><div class="window"></div><div class="window two"></div><div class="wheel"></div><div class="wheel two"></div><div class=\"van-part-layer\">'+liveCarPartChips(game.placements||[])+'</div>'+dwPartOverlay((game.placements||[]).concat(ph==='night'&&picked&&!m.night_submitted?[{card:picked,preview:true}]:[]))+'</div><div class="table" data-scene="van">露營車設計台</div><button class="hot partsbox" data-scene="parts"><span>🧰</span><small>零件箱</small></button><button class="hot toolbox" data-scene="tools"><span>🛠️</span><small>工具台</small></button><button class="hot board" data-scene="board"><span>📋</span><small>任務板</small></button><button class="hot camp" data-scene="camp"><span>⛺</span><small>露營區</small></button><div class="chars">'+chars()+'</div><div class="sceneHint"><span>'+(picked?'已選擇「'+esc(picked)+'」· 點擊中央露營車放置':'點選角色或場景物件互動')+'</span><span class="hintpill" data-action="copy">邀請玩家 +</span></div></section>';
  let p="";
  if(ph==="role_reveal"){if(m.is_host)p='<section class="panel"><h2>業主主持中</h2><p class="muted">等待所有玩家秘密確認角色。</p>'+game.players.filter(x=>!x.is_host).map(x=>'<div class="player">'+esc(x.display_name)+'<span class="tag '+(x.has_seen_role?"":"off")+'">'+(x.has_seen_role?"已確認":"尚未確認")+'</span></div>').join("")+'</section>';else if(s)p='<section class="panel"><h2>你的角色揭露</h2><div class="rolebox">'+sprite(s.role,"role-reveal")+'<div><h3>'+esc(s.role)+'</h3><p>'+esc(info[s.role])+'</p></div></div><h3>你的三張零件卡</h3><div class="cards">'+s.cards.map(x=>'<div class="partcard"><span>'+icons[x]+'</span>'+esc(x)+'</div>').join("")+'</div><button class="btn" data-action="confirm" '+(m.has_seen_role?"disabled":"")+'>'+(m.has_seen_role?"已確認":"確認角色")+'</button></section>'}
  if(ph==="side_selection")p=s?.role==="材料師"&&!s.faction?'<section class="panel"><h2>材料師選擇陣營</h2><div class="rolebox">'+sprite("材料師","role-reveal")+'<div><h3>材料師</h3><p>選擇陣營，能力不變。</p></div></div><div class="actions"><button class="btn alt" data-action="side-good">加入好人</button><button class="btn red" data-action="side-wolf">加入狼人</button></div></section>':'<section class="panel"><h2>等待材料師選擇陣營</h2></section>';
