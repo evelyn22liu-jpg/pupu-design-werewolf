@@ -243,7 +243,8 @@ body.dw-home-theme .btn{background:linear-gradient(110deg,#ead2a3,#c88d54);color
 .solo-car-part-chip i{font-size:17px!important}
 .solo-car-part-chip b{font-size:11px!important;white-space:nowrap!important}
 @media(max-width:560px){.solo-car-part-chip{min-width:64px!important;padding:5px 7px!important;font-size:10px!important;max-width:48%!important}}
-</style></head><body><main>
+</style><script type="module" src="/vendor/model-viewer.min.js"></script>
+</head><body><main>
 <header class="top"><div class="brand"><div class="mark">🚐</div><div><h1>設計狼人殺</h1><small>DESIGN WEREWOLF · 多人情境互動版</small></div></div><div class="status" id="status">● 連線中</div></header>
 <div id="app"><section class="panel"><h2>正在連線…</h2></section></div></main>
 <div class="modal" id="modal"><section class="dialog" id="dialog"></section></div><div class="toast" id="toast"></div>
@@ -661,7 +662,10 @@ Promise.resolve().then(()=>start()).catch(e=>{app.innerHTML='<section class="pan
   else setViewerState(el,"loading","正在載入 3D 模型…");
  };
  const scanRoleViewers=()=>{
-  if(!customElements.get("model-viewer"))return;
+  if(!customElements.get("model-viewer")){
+   document.querySelectorAll(".solo-role-gallery model-viewer.dw-role-viewer").forEach(el=>setViewerState(el,"loading","正在啟動 3D 渲染元件…"));
+   return;
+  }
   document.querySelectorAll("model-viewer.dw-role-viewer").forEach(bindViewer);
  };
  const roleViewerObserver=new MutationObserver(scanRoleViewers);
@@ -685,6 +689,8 @@ Promise.resolve().then(()=>start()).catch(e=>{app.innerHTML='<section class="pan
   });
  };
  void loadEngine();
+ // A delayed gallery render must still show an actionable error when the engine fails.
+ setTimeout(()=>{if(!customElements.get("model-viewer"))document.querySelectorAll(".solo-role-gallery model-viewer.dw-role-viewer").forEach(el=>setViewerState(el,"failed","3D 元件未啟動，請重新整理"));},18000);
 
  })();
 
