@@ -17,7 +17,7 @@
 @media(max-width:520px){.world{min-height:535px}.char{width:clamp(58px,18vw,83px)}.van{left:36%;width:29%;top:37%}.table{left:30%;width:40%;top:50%}.hot{min-width:55px;min-height:55px}.partsbox{left:3%;top:16%;bottom:auto}.toolbox{right:2%;bottom:14%}.board{right:4%;top:23%}.camp{left:4%;top:29%}.cards{gap:6px}.partcard{font-size:12px}}
 
 .dw-role-sprite{position:relative;overflow:hidden;background-position:var(--pos,0%) center}
-.dw-role-viewer{position:absolute;inset:0;width:100%;height:100%;opacity:0;background:transparent;--poster-color:transparent;pointer-events:none;}
+.dw-role-viewer{position:absolute;inset:0;width:100%;height:100%;opacity:1;background:transparent;--poster-color:transparent;pointer-events:none;}
 .dw-role-sprite.dw-model-loaded{background-image:none!important}
 .dw-role-sprite.dw-model-loaded .dw-role-viewer{opacity:1}
 .rolebox .dw-role-viewer{pointer-events:auto}
@@ -625,9 +625,11 @@ Promise.resolve().then(()=>start()).catch(e=>{app.innerHTML='<section class="pan
   if(!el.matches?.("model-viewer.dw-role-viewer")||el.dataset.dwBound)return;
   el.dataset.dwBound="1";
   el.addEventListener("load",()=>{el.parentElement?.classList.add("dw-model-loaded");el.parentElement?.classList.remove("dw-model-failed")});
+  if(el.loaded){el.parentElement?.classList.add("dw-model-loaded");el.parentElement?.classList.remove("dw-model-failed")}
   el.addEventListener("error",()=>{el.parentElement?.classList.add("dw-model-failed");console.error("3D role model failed:",el.getAttribute("data-dw-src"))});
   const src=el.getAttribute("data-dw-src");
   if(src && el.getAttribute("src")!==src)el.setAttribute("src",src);
+  if(el.classList.contains("dw-role-viewer") && el.closest(".solo-role-gallery")){el.setAttribute("camera-controls","");el.setAttribute("disable-zoom","");}
  };
  const scanRoleViewers=()=>{
   if(!customElements.get("model-viewer"))return;
