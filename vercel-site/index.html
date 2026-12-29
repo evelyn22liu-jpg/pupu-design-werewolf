@@ -263,7 +263,7 @@ function close(){modal.classList.remove("show")}
 function sprite(role,extraClass=""){
  const i=roles[role],pos=(i===undefined?0:i*100/6)+"%",fallback='<span class="sprite '+extraClass+'" style="--pos:'+pos+'%"></span>',file=roleModelFiles[role];
  if(!file)return fallback;
- const src="https://sbibjaghfsuzylkogafg.supabase.co/storage/v1/object/public/role-models/"+file+"?v=20261223145148";
+ const src="https://sbibjaghfsuzylkogafg.supabase.co/storage/v1/object/public/role-models/"+file+"?v="+(role==="BOSS"?"20261229153421":"20261223145148");
  const controls=(extraClass.includes("role-reveal")||extraClass.includes("gallery-model"))?' camera-controls disable-zoom ':"";
  return '<span class="sprite dw-role-sprite '+extraClass+'" style="--pos:'+pos+'"><model-viewer class="dw-role-viewer" src="'+src+'" data-dw-src="'+src+'" alt="'+esc(role)+'" loading="eager" camera-orbit="0deg 75deg auto" field-of-view="28deg" interaction-prompt="auto" interaction-prompt-threshold="500" shadow-intensity="0.22" exposure="1" environment-image="neutral" '+controls+' auto-rotate rotation-per-second="10deg"></model-viewer></span>';
 }
